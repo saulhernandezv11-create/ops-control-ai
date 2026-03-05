@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es" id="html-root">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>OpsControl AI - Automatización para B2B en México</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4F46E5",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#0F172A",
+                        "obsidian": "#0F172A",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-size: 24px;
+            vertical-align: middle;
+        }
+    </style>
+    <script defer src="/_vercel/insights/script.js"></script>
+</head>
+
+<body class="bg-white text-slate-900 font-display">
+    <script>
+        let currentLang = localStorage.getItem('lang') || 'es';
+        function applyLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('lang', lang);
+            document.getElementById('html-root').lang = lang;
+            const lbl = document.getElementById('lang-label');
+            if (lbl) lbl.textContent = lang === 'es' ? 'EN' : 'ES';
+            document.querySelectorAll('[data-es][data-en]').forEach(el => {
+                el.textContent = lang === 'es' ? el.dataset.es : el.dataset.en;
+            });
+        }
+        function toggleLang() { applyLang(currentLang === 'es' ? 'en' : 'es'); }
+        document.addEventListener('DOMContentLoaded', () => applyLang(currentLang));
+    </script>
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="bg-primary text-white p-2 rounded-lg">
+                    <span class="material-symbols-outlined">settings_input_component</span>
+                </div>
+                <h1 class="text-xl font-bold tracking-tight text-slate-900">OpsControl AI</h1>
+            </div>
+            <nav class="hidden md:flex items-center gap-10">
+                <a class="text-sm font-semibold text-primary transition-colors" href="index.html">Home</a>
+                <a class="text-sm font-semibold text-slate-600 hover:text-primary transition-colors"
+                    href="solutions.html" data-es="Soluciones" data-en="Solutions">Soluciones</a>
+                <a class="text-sm font-semibold text-slate-600 hover:text-primary transition-colors" href="quote.html"
+                    data-es="Presupuesto" data-en="Quote">Presupuesto</a>
+                <a class="text-sm font-semibold text-slate-600 hover:text-primary transition-colors"
+                    href="payments.html" data-es="Pagos" data-en="Payments">Pagos</a>
+            </nav>
+            <div class="flex items-center gap-3">
+                <button id="lang-toggle"
+                    class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-600 hover:border-primary hover:text-primary transition-all"
+                    onclick="toggleLang()" title="Switch language">
+                    <span id="lang-label">EN</span>
+                    <span class="material-symbols-outlined" style="font-size:14px">translate</span>
+                </button>
+                <a href="quote.html"
+                    class="bg-primary hover:bg-indigo-700 text-white px-5 py-2.5 rounded-lg text-sm font-bold transition-all shadow-sm"
+                    data-es="Solicita una Auditoría Digital" data-en="Request a Digital Audit">
+                    Solicita una Auditoría Digital
+                </a>
+            </div>
+        </div>
+    </header>
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-white py-20 lg:py-32">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
+            <div class="flex flex-col gap-8">
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider">
+                    <span class="relative flex h-2 w-2">
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+                    </span>
+                    <span data-es="Líderes en Transformación Digital México"
+                        data-en="Leaders in Digital Transformation Mexico">Líderes en Transformación Digital
+                        México</span>
+                </div>
+                <h1 class="text-5xl lg:text-7xl font-black text-slate-900 leading-[1.1] tracking-tight">
+                    <span data-es="Convertimos operaciones tradicionales en sistemas de "
+                        data-en="We turn traditional operations into systems of ">Convertimos operaciones tradicionales
+                        en sistemas de </span><span class="text-primary" data-es="alta rentabilidad."
+                        data-en="high profitability.">alta rentabilidad.</span>
+                </h1>
+                <p class="text-xl text-slate-600 leading-relaxed max-w-xl"
+                    data-es="Modernizamos su negocio con tecnología de punta, sin complicaciones técnicas. Deje atrás los procesos manuales hoy mismo."
+                    data-en="We modernize your business with cutting-edge technology, without technical complications. Leave manual processes behind today.">
+                    Modernizamos su negocio con tecnología de punta, sin complicaciones técnicas. Deje atrás los
+                    procesos manuales hoy mismo.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="quote.html"
+                        class="bg-primary hover:bg-indigo-700 text-white px-8 py-4 rounded-lg font-bold text-lg shadow-lg shadow-primary/25 transition-all"
+                        data-es="Obtener Presupuesto" data-en="Get a Quote">
+                        Obtener Presupuesto
+                    </a>
+                    <a href="solutions.html"
+                        class="border border-slate-200 hover:bg-slate-50 text-slate-700 px-8 py-4 rounded-lg font-bold text-lg transition-all"
+                        data-es="Ver Casos de Éxito" data-en="View Success Stories">
+                        Ver Casos de Éxito
+                    </a>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="absolute -top-10 -right-10 w-64 h-64 bg-primary/5 rounded-full blur-3xl"></div>
+                <div class="absolute -bottom-10 -left-10 w-64 h-64 bg-indigo-200/20 rounded-full blur-3xl"></div>
+                <img class="relative z-10 w-full h-[500px] object-cover rounded-2xl shadow-2xl border border-slate-100"
+                    data-alt="Abstract visualization of high efficiency digital data flowing smoothly"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdYEUReKUzzzXqO9uEpt7OMjxqlIhua61q1IT211aE5-i4ySP-KAtHbY5SYtJvII8qOLHkOjs9HDbP3jr5RIyxZVJiJjWAfgDi1dsrP3OT_R_DwQnY6Mh9gdpacvAsU4hG2ptIIyH9dlCLkfLUPKzplpIUeY5Hr1wRI93oixFDB6F_H9Om58aPXX7yMgrpbtVoc6aLjMhStAiWCgX7FUf-szW9WrZoipSQjBGSF6jS13_v2JMU6COa4tg0VZIpJssblWtESrc2cqIc" />
+            </div>
+        </div>
+    </section>
+    <!-- Pain Points Section -->
+    <section class="bg-background-light py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="max-w-3xl mb-16">
+                <h2 class="text-4xl font-black text-slate-900 mb-6" data-es="Basta de papeleo y ventas perdidas."
+                    data-en="No more paperwork and lost sales.">Basta de papeleo y ventas perdidas.</h2>
+                <p class="text-lg text-slate-600"
+                    data-es="Identificamos los cuellos de botella que están drenando sus recursos y deteniendo su expansión."
+                    data-en="We identify the bottlenecks draining your resources and stopping your expansion.">
+                    Identificamos los cuellos de botella que están drenando sus recursos y
+                    deteniendo su expansión.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div
+                    class="bg-white p-8 rounded-2xl border-l-4 border-red-500 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 bg-red-50 text-red-500 rounded-lg flex items-center justify-center mb-6">
+                        <span class="material-symbols-outlined">data_alert</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3" data-es="Entrada de datos manual"
+                        data-en="Manual Data Entry">Entrada de datos manual</h3>
+                    <p class="text-slate-600 leading-relaxed"
+                        data-es="Elimine errores humanos, duplicidad de tareas y la pérdida masiva de tiempo de su equipo operativo."
+                        data-en="Eliminate human errors, task duplication, and massive time loss from your operational team.">
+                        Elimine errores humanos, duplicidad de tareas y la pérdida
+                        masiva de tiempo de su equipo operativo.</p>
+                </div>
+                <div
+                    class="bg-white p-8 rounded-2xl border-l-4 border-slate-400 shadow-sm hover:shadow-md transition-shadow">
+                    <div class="w-12 h-12 bg-slate-50 text-slate-500 rounded-lg flex items-center justify-center mb-6">
+                        <span class="material-symbols-outlined">history</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3" data-es="Sistemas obsoletos"
+                        data-en="Outdated Systems">Sistemas obsoletos</h3>
+                    <p class="text-slate-600 leading-relaxed"
+                        data-es="Actualice su infraestructura para competir en la era digital y evitar que la competencia le gane el mercado."
+                        data-en="Upgrade your infrastructure to compete in the digital age and prevent competitors from taking your market.">
+                        Actualice su infraestructura para competir en la era
+                        digital y evitar que la competencia le gane el mercado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Services Grid -->
+    <section class="bg-white py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20">
+                <h2 class="text-sm font-bold text-primary uppercase tracking-[0.2em] mb-4" data-es="Nuestros Servicios"
+                    data-en="Our Services">Nuestros Servicios</h2>
+                <p class="text-4xl font-black text-slate-900" data-es="Soluciones Integrales B2B"
+                    data-en="Comprehensive B2B Solutions">Soluciones Integrales B2B</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-10">
+                <!-- Service 1 -->
+                <div
+                    class="group p-8 rounded-2xl border border-slate-100 hover:border-primary/20 hover:bg-slate-50 transition-all duration-300">
+                    <div
+                        class="w-14 h-14 bg-primary/10 text-primary rounded-xl flex items-center justify-center mb-8 group-hover:bg-primary group-hover:text-white transition-all">
+                        <span class="material-symbols-outlined !text-3xl">laptop_mac</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-4" data-es="Diseño Web" data-en="Web Design">Diseño
+                        Web</h3>
+                    <p class="text-slate-600 mb-6"
+                        data-es="Vendedores digitales 24/7 optimizados para la conversión y generación de leads calificados."
+                        data-en="24/7 digital salespeople optimized for conversion and qualified lead generation.">
+                        Vendedores digitales 24/7 optimizados para la conversión y generación
+                        de leads calificados.</p>
+                    <div class="h-1 w-12 bg-primary rounded-full"></div>
+                </div>
+                <!-- Service 2 -->
+                <div
+                    class="group p-8 rounded-2xl border border-slate-100 hover:border-primary/20 hover:bg-slate-50 transition-all duration-300">
+                    <div
+                        class="w-14 h-14 bg-primary/10 text-primary rounded-xl flex items-center justify-center mb-8 group-hover:bg-primary group-hover:text-white transition-all">
+                        <span class="material-symbols-outlined !text-3xl">precision_manufacturing</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-4" data-es="Automatización" data-en="Automation">
+                        Automatización</h3>
+                    <p class="text-slate-600 mb-6"
+                        data-es="Elimine el trabajo manual mediante flujos de trabajo inteligentes que conectan sus herramientas favoritas."
+                        data-en="Eliminate manual work through intelligent workflows that connect your favorite tools.">
+                        Elimine el trabajo manual mediante flujos de trabajo inteligentes que
+                        conectan sus herramientas favoritas.</p>
+                    <div class="h-1 w-12 bg-primary rounded-full"></div>
+                </div>
+                <!-- Service 3 -->
+                <div
+                    class="group p-8 rounded-2xl border border-slate-100 hover:border-primary/20 hover:bg-slate-50 transition-all duration-300">
+                    <div
+                        class="w-14 h-14 bg-primary/10 text-primary rounded-xl flex items-center justify-center mb-8 group-hover:bg-primary group-hover:text-white transition-all">
+                        <span class="material-symbols-outlined !text-3xl">cloud_done</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-slate-900 mb-4" data-es="Soporte en la Nube"
+                        data-en="Cloud Support">Soporte en la Nube</h3>
+                    <p class="text-slate-600 mb-6"
+                        data-es="Acceso seguro y centralizado desde cualquier lugar del mundo. Escalabilidad sin límites para su empresa."
+                        data-en="Secure, centralized access from anywhere in the world. Unlimited scalability for your business.">
+                        Acceso seguro y centralizado desde cualquier lugar del mundo.
+                        Escalabilidad sin límites para su empresa.</p>
+                    <div class="h-1 w-12 bg-primary rounded-full"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Trust Section -->
+    <section class="py-20 border-t border-slate-100 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <p class="text-center text-slate-400 font-semibold mb-12 uppercase tracking-widest text-sm"
+                data-es="Empresas que confían en nosotros" data-en="Companies that trust us">Empresas que
+                confían en nosotros</p>
+            <div class="flex flex-wrap justify-center items-center gap-12 lg:gap-20 opacity-40 grayscale">
+                <img class="h-8 w-auto" data-alt="Monochrome corporate logo of a manufacturing partner"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZGpkPacLNENYgBcWPC09TuJrRr4pWe35VkEiSWGmxyHveiFOWh47m6AdPLtRpQzapqPQfiRwTCEF5ilaG1kipmpOkrsHk1vHzqO-fPB78D2yULB70kN4lJi4pDlv7kWIWyRqo3scRk7y5-OD3XEWkMGwcDxCwpy8CQCCWVl-dgw64EfUqVBMGBgIGYXMeSvFjNOPOJPDx2wgz9msuBc_Sp4KWVUJ5KMLquFcqkzEuViHx2RdMlnjq8AeRZsaFy4ERthTCweARapAm" />
+                <img class="h-8 w-auto" data-alt="Monochrome corporate logo of a logistics partner"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuA04RxljvaQjLIrlp71Fk52NH4v5v3yzB9kyOUmDjkHDrh90WNQ4CnUWbG6fWYTTXwk3moJ9BIDZRZa7sbj4G0gAnhg40qfAOrvKClMiJtsoJpEUVC_dgNeHh8MZKvByU3QGen6c_RDWF_dsQDYhrZbsOtNHxAJpi_9uk4KKX8TutH12L80gKpWVJ3grIC26WboBS0HSy9X5a-7uIxgTnKdT-dsZE87FZof1YkXhcp3QTrHvs6czGkf1mpPMNktIufOAhNucX7O7ZmD" />
+                <img class="h-8 w-auto" data-alt="Monochrome corporate logo of a commercial partner"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHmAeZoQHX-jUn0kkFC5_k2BU4PePRRGPfDLgtJ9BJ3GYdEiZgUMNuaPp0OGswCAUutxmiCX-NSz6cZfUTRA-CoCKM0tmZXK11Al4FAgVd5G3NdcebWw7TP2p9eJlDM3PmCh5tDFZ9PaJE3AxCA5yVoinAJcE2wpy96OJFeXVQiquE27vPoL8ZYHN5NBerFJO1m1XyJ59fzu1qVwxSg0gYsP8eKyMHY4nSAx-H6Bz861v6cRy4ZivVMgwodGZ-i2w7c3xWOjtUcBLA" />
+                <img class="h-8 w-auto" data-alt="Monochrome corporate logo of a tech partner"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNrrks6qRaVJHHu-2TLMzZARdQCZrRUJaZWpJnKU4yR_cmj55UWxlqN235of65akBDLN1ivgrKlXJk88wfF2BGhhNYuQU2WY7FBUQMsI3NSkW4HximamzcIS3jjgfOl8cCFn-RE-_kf4yyi_fHbDrr49XfH9BqxDEgX2hAb3dz5wzdXqnkQj4tzVrn4bI3HZRNsr27TL2MjF3CYJwHkblbn2PyB7MSKz2iydfgGtWbz_6ukkt1Qv0_Q7cwN_H1IPInbqlThqqT6cP6" />
+                <img class="h-8 w-auto" data-alt="Monochrome corporate logo of an industrial partner"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAj00NRPZFWGeccDwoDqIW6Ntd1FMyeWIGO2ffgn5SFXNuQNHYjXpS14r1bEs0SwzgjjSKCBY1uC5KbrOc3hg3kPp10bpEbGuBanAF3tMuqkLUuhRB3CCNzb2Vf3-sYdhCY5xrOCh-YgOXBHrAWi8NvwWQ7WG2Em2GXvl4cCQ5jOWK3kVXeSyF8kJBLxkoASLbTy0MX4VQvTv-Wbt_A7PBfrsNR1EYShbhnyIxxv51NWik51BQf59s51A1V6zRckLUP3AoKD5lYdP9K" />
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-obsidian text-white py-20 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-2">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="bg-primary text-white p-1.5 rounded-lg">
+                            <span class="material-symbols-outlined">settings_input_component</span>
+                        </div>
+                        <h2 class="text-2xl font-bold tracking-tight">OpsControl AI</h2>
+                    </div>
+                    <p class="text-slate-400 max-w-sm mb-8"
+                        data-es="Liderando la revolución operativa en México. Transformamos empresas tradicionales en potencias digitales de alta eficiencia."
+                        data-en="Leading the operational revolution in Mexico. We transform traditional companies into high-efficiency digital powerhouses.">
+                        Liderando la revolución operativa en México. Transformamos empresas tradicionales en potencias
+                        digitales de alta eficiencia.
+                    </p>
+                    <div class="flex gap-4">
+                        <a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors"
+                            href="https://linkedin.com/company/opscontrol-ai" target="_blank">
+                            <img src="https://www.svgrepo.com/show/448234/linkedin.svg"
+                                class="w-5 h-5 invert opacity-80" alt="LinkedIn">
+                        </a>
+                        <a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors"
+                            href="https://x.com/opscontrol_ai" target="_blank">
+                            <img src="https://www.svgrepo.com/show/520494/x.svg" class="w-5 h-5 invert opacity-80"
+                                alt="X">
+                        </a>
+                        <a class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-primary transition-colors"
+                            href="mailto:saul.hernandezv11@gmail.com">
+                            <span class="material-symbols-outlined">mail</span>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-6 text-lg" data-es="Compañía" data-en="Company">Compañía</h4>
+                    <ul class="space-y-4 text-slate-400">
+                        <li><a class="hover:text-white transition-colors" href="#" data-es="Sobre Nosotros"
+                                data-en="About Us">Sobre Nosotros</a></li>
+                        <li><a class="hover:text-white transition-colors" href="#" data-es="Soluciones B2B"
+                                data-en="B2B Solutions">Soluciones B2B</a></li>
+                        <li><a class="hover:text-white transition-colors" href="#" data-es="Casos de Éxito"
+                                data-en="Success Stories">Casos de Éxito</a></li>
+                        <li><a class="hover:text-white transition-colors" href="quote.html"
+                                data-es="Presupuesto / Contacto" data-en="Quote / Contact">Presupuesto / Contacto</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-6 text-lg" data-es="Legal" data-en="Legal">Legal</h4>
+                    <ul class="space-y-4 text-slate-400">
+                        <li><a class="hover:text-white transition-colors" href="#" data-es="Privacidad"
+                                data-en="Privacy">Privacidad</a></li>
+                        <li><a class="hover:text-white transition-colors" href="#" data-es="Términos de Servicio"
+                                data-en="Terms of Service">Términos de Servicio</a></li>
+                        <li><a class="hover:text-white transition-colors" href="mailto:saul.hernandezv11@gmail.com"
+                                data-es="Contáctanos" data-en="Contact Us">Contáctanos</a></li>
+                        <li><span class="text-slate-500" data-es="Ciudad de México, MX" data-en="Mexico City, MX">Ciudad
+                                de México, MX</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div
+                class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500 text-sm">
+                <p data-es="© 2024 OpsControl AI. Todos los derechos reservados. Ciudad de México, MX."
+                    data-en="© 2024 OpsControl AI. All rights reserved. Mexico City, MX.">© 2024 OpsControl AI. Todos
+                    los derechos reservados. Ciudad de México, MX.</p>
+                <div class="flex gap-6">
+                    <a class="hover:text-white" href="#" data-es="Privacidad" data-en="Privacy">Privacidad</a>
+                    <a class="hover:text-white" href="#" data-es="Términos" data-en="Terms">Términos</a>
+                </div>
+            </div>
+        </div>
+        <!-- WhatsApp Widget -->
+        <a class="fixed bottom-8 right-8 z-[60] bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 active:scale-95 transition-all flex items-center justify-center"
+            href="#">
+            <svg class="w-8 h-8" fill="currentColor" viewbox="0 0 24 24">
+                <path
+                    d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.588-5.946 0-6.556 5.332-11.891 11.893-11.891 3.181 0 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.481 8.403 0 6.556-5.332 11.893-11.893 11.893-2.007 0-3.967-.505-5.717-1.46L0 .057zm12.035-2.013c1.767 0 3.487-.473 4.991-1.369l.358-.211 3.708.972-.989-3.614.232-.369c.983-1.564 1.503-3.374 1.503-5.241 0-5.419-4.408-9.828-9.83-9.828-2.628 0-5.1 1.022-6.958 2.883-1.858 1.861-2.88 4.331-2.88 6.945 0 5.421 4.41 9.83 9.834 9.83zm5.385-7.361c-.295-.147-1.743-.86-2.012-.958-.269-.099-.465-.148-.659.148-.195.295-.755.958-.925 1.154-.171.196-.341.219-.636.072-.295-.148-1.246-.459-2.373-1.464-.877-.782-1.469-1.75-1.641-2.046-.171-.295-.018-.454.13-.601.133-.133.295-.345.443-.517.148-.171.197-.295.295-.492.099-.197.049-.369-.025-.517-.073-.147-.659-1.588-.903-2.173-.238-.574-.479-.496-.659-.505-.171-.008-.366-.01-.561-.01s-.512.074-.781.369c-.269.295-1.025 1.002-1.025 2.441 0 1.439 1.05 2.828 1.196 3.025.147.197 2.067 3.156 5.007 4.428.699.303 1.246.484 1.672.62.703.223 1.343.191 1.849.115.564-.084 1.743-.713 1.989-1.402.246-.689.246-1.279.172-1.402-.074-.123-.269-.196-.563-.344z">
+                </path>
+            </svg>
+        </a>
+    </footer>
+</body>
+
+</html>

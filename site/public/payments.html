@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html class="light" lang="es" id="html-root">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>OpsControl AI Payments &amp; Portal</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#5048e5",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#121121",
+                        "obsidian": "#121117",
+                        "slate-custom": "#656487",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <script defer src="/_vercel/insights/script.js"></script>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-obsidian dark:text-slate-100 antialiased">
+    <script>
+        let currentLang = localStorage.getItem('lang') || 'es';
+        function applyLang(lang) {
+            currentLang = lang;
+            localStorage.setItem('lang', lang);
+            document.getElementById('html-root').lang = lang;
+            const lbl = document.getElementById('lang-label');
+            if (lbl) lbl.textContent = lang === 'es' ? 'EN' : 'ES';
+            document.querySelectorAll('[data-es][data-en]').forEach(el => {
+                el.textContent = lang === 'es' ? el.dataset.es : el.dataset.en;
+            });
+        }
+        function toggleLang() { applyLang(currentLang === 'es' ? 'en' : 'es'); }
+        document.addEventListener('DOMContentLoaded', () => applyLang(currentLang));
+    </script>
+    <header
+        class="sticky top-0 z-50 w-full border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="size-10 bg-primary rounded-lg flex items-center justify-center text-white">
+                    <span class="material-symbols-outlined">settings_input_component</span>
+                </div>
+                <h2 class="text-obsidian dark:text-white text-xl font-bold tracking-tight">OpsControl AI</h2>
+            </div>
+            <nav class="hidden md:flex items-center gap-10">
+                <a class="text-slate-600 dark:text-slate-300 text-sm font-semibold hover:text-primary transition-colors"
+                    href="index.html">Home</a>
+                <a class="text-slate-600 dark:text-slate-300 text-sm font-semibold hover:text-primary transition-colors"
+                    href="solutions.html" data-es="Soluciones" data-en="Solutions">Soluciones</a>
+                <a class="text-slate-600 dark:text-slate-300 text-sm font-semibold hover:text-primary transition-colors"
+                    href="quote.html" data-es="Presupuesto" data-en="Quote">Presupuesto</a>
+                <a class="text-primary text-sm font-bold border-b-2 border-primary pb-1" href="payments.html"
+                    data-es="Pagos" data-en="Payments">Pagos</a>
+            </nav>
+            <div class="flex items-center gap-3">
+                <!-- Language Toggle -->
+                <button id="lang-toggle"
+                    class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-600 hover:border-primary hover:text-primary transition-all"
+                    onclick="toggleLang()" title="Switch language">
+                    <span id="lang-label">EN</span>
+                    <span class="material-symbols-outlined" style="font-size:14px">translate</span>
+                </button>
+                <a href="quote.html"
+                    class="bg-primary hover:bg-primary/90 text-white px-6 py-2.5 rounded-lg text-sm font-bold transition-all shadow-sm"
+                    data-es="Solicita una Auditoría Digital" data-en="Request a Digital Audit">
+                    Solicita una Auditoría Digital
+                </a>
+            </div>
+        </div>
+    </header>
+    <main class="max-w-7xl mx-auto px-6 py-12">
+        <div class="mb-10">
+            <h1 class="text-4xl font-bold tracking-tight text-obsidian dark:text-white"
+                data-es="Pagos y Portal de Clientes" data-en="Payments & Client Portal">Pagos y Portal de Clientes</h1>
+            <p class="mt-2 text-slate-custom dark:text-slate-400"
+                data-es="Gestione sus servicios y acceda a su hoja de ruta tecnológica de forma segura."
+                data-en="Manage your services and securely access your technology roadmap.">Gestione sus servicios y
+                acceda a su hoja de ruta
+                tecnológica de forma segura.</p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-8 space-y-6">
+                <div
+                    class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+                    <div class="md:flex">
+                        <div class="md:w-1/3">
+                            <div class="h-full min-h-[200px] bg-slate-100 dark:bg-slate-800 flex items-center justify-center bg-cover bg-center"
+                                data-alt="Digital Audit and Blueprint visualization documents"
+                                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDbQEgezJQRZguXX9dIzQQxOK9NZsyGRFQhNg2M-UUNpGGNU9RAVZEY4yOsRUZqqUl2JjnXnAwny6qF2E_8mi2PhCmUAYoy_LaNf7-0Yj9OOi99boGgtvZYgk2smcTw_jarpIulysne_LHKb_WYSMuGvKBziLyVe_7E1OvaodNHVe0XEQDwH4cPhuX0XMIYRFUTtQbn-DTRuDDWl0nhPTIC321d829-kYx6l8iLwt-55mUPNtcsoTE4uuxXBgK4miiiaMBZMiDFPdJc');">
+                            </div>
+                        </div>
+                        <div class="p-6 md:w-2/3 flex flex-col justify-between">
+                            <div>
+                                <div class="flex justify-between items-start">
+                                    <h3 class="text-xl font-bold text-obsidian dark:text-white"
+                                        data-es="Auditoría Digital &amp; Blueprint"
+                                        data-en="Digital Audit &amp; Blueprint">Auditoría Digital &amp;
+                                        Blueprint</h3>
+                                    <span class="text-2xl font-bold text-primary">$250 USD</span>
+                                </div>
+                                <p class="mt-2 text-slate-custom dark:text-slate-400 leading-relaxed"
+                                    data-es="Acceso completo a nuestra metodología de consultoría. Reciba una hoja de ruta tecnológica personalizada para escalar su empresa mediante IA."
+                                    data-en="Full access to our consulting methodology. Receive a personalized technology roadmap to scale your business with AI.">
+                                    Acceso completo a nuestra metodología de consultoría. Reciba una hoja de ruta
+                                    tecnológica personalizada para escalar su empresa mediante IA.
+                                </p>
+                            </div>
+                            <div class="mt-6 flex flex-col sm:flex-row gap-3">
+                                <button
+                                    class="flex-1 bg-primary hover:bg-primary/90 text-white font-bold py-3 px-6 rounded-lg flex items-center justify-center gap-2 transition-all"
+                                    data-es="Pagar con Stripe" data-en="Pay with Stripe">
+                                    <span class="material-symbols-outlined text-sm">credit_card</span>
+                                    <span data-es="Pagar con Stripe" data-en="Pay with Stripe">Pagar con Stripe</span>
+                                </button>
+                                <button
+                                    class="flex-1 bg-[#ffc439] hover:bg-[#f4bb2e] text-[#003087] font-bold py-3 px-6 rounded-lg flex items-center justify-center gap-2 transition-all"
+                                    data-es="Pagar con PayPal" data-en="Pay with PayPal">
+                                    <span class="material-symbols-outlined text-sm">payments</span>
+                                    <span data-es="Pagar con PayPal" data-en="Pay with PayPal">Pagar con PayPal</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-8">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="size-12 bg-primary/10 rounded-full flex items-center justify-center text-primary">
+                            <span class="material-symbols-outlined">account_balance_wallet</span>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold text-obsidian dark:text-white"
+                                data-es="Depósito para Proyecto Personalizado" data-en="Deposit for Custom Project">
+                                Depósito para Proyecto
+                                Personalizado</h3>
+                            <p class="text-slate-custom dark:text-slate-400 text-sm"
+                                data-es="Ingrese el monto acordado para iniciar su proyecto a medida."
+                                data-en="Enter the agreed amount to start your custom project.">Ingrese el monto
+                                acordado para
+                                iniciar su proyecto a medida.</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col md:flex-row gap-4">
+                        <div class="relative flex-grow">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                <span class="text-slate-400 font-medium">$</span>
+                            </div>
+                            <input
+                                class="block w-full pl-8 pr-12 py-4 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg text-lg font-bold focus:ring-primary focus:border-primary transition-all"
+                                placeholder="0.00" type="number" />
+                            <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none">
+                                <span class="text-slate-400 text-sm font-medium">USD</span>
+                            </div>
+                        </div>
+                        <button
+                            class="bg-obsidian dark:bg-white dark:text-obsidian text-white font-bold px-8 py-4 rounded-lg hover:opacity-90 transition-all flex items-center justify-center gap-2"
+                            data-es="Generar Pago" data-en="Generate Payment">
+                            <span data-es="Generar Pago" data-en="Generate Payment">Generar Pago</span>
+                            <span class="material-symbols-outlined">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+                <div
+                    class="flex flex-wrap items-center justify-center gap-8 py-6 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-obsidian dark:text-white">lock</span>
+                        <span class="font-bold text-sm uppercase tracking-widest text-obsidian dark:text-white">SSL
+                            Secure</span>
+                    </div>
+                    <div class="flex items-center gap-2 border-x border-slate-300 px-8">
+                        <span class="material-symbols-outlined text-obsidian dark:text-white">verified_user</span>
+                        <span class="font-bold text-sm uppercase tracking-widest text-obsidian dark:text-white">Stripe
+                            Verified</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-obsidian dark:text-white">shield</span>
+                        <span class="font-bold text-sm uppercase tracking-widest text-obsidian dark:text-white">PayPal
+                            Protected</span>
+                    </div>
+                </div>
+            </div>
+            <div class="lg:col-span-4">
+                <div
+                    class="bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-200 dark:border-slate-800 p-8 sticky top-28">
+                    <div class="mb-8 text-center">
+                        <h3 class="text-2xl font-bold text-obsidian dark:text-white" data-es="Acceso a Clientes"
+                            data-en="Client Access">Acceso a Clientes</h3>
+                        <p class="text-slate-custom dark:text-slate-400 text-sm mt-2"
+                            data-es="Bienvenido de nuevo. Acceda a sus reportes y entregables."
+                            data-en="Welcome back. Access your reports and deliverables.">Bienvenido de nuevo. Acceda a
+                            sus
+                            reportes y entregables.</p>
+                    </div>
+                    <form class="space-y-5">
+                        <div>
+                            <label class="block text-sm font-bold text-obsidian dark:text-slate-200 mb-2"
+                                data-es="Correo Electrónico" data-en="Email Address">Correo
+                                Electrónico</label>
+                            <input
+                                class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary transition-all"
+                                placeholder="ejemplo@empresa.com" type="email" />
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="block text-sm font-bold text-obsidian dark:text-slate-200"
+                                    data-es="Contraseña" data-en="Password">Contraseña</label>
+                                <a class="text-xs text-primary font-semibold hover:underline" href="#"
+                                    data-es="¿Olvidó su contraseña?" data-en="Forgot your password?">¿Olvidó su
+                                    contraseña?</a>
+                            </div>
+                            <input
+                                class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 rounded-lg focus:ring-primary focus:border-primary transition-all"
+                                placeholder="••••••••" type="password" />
+                        </div>
+                        <button
+                            class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-4 rounded-lg shadow-md transition-all mt-4"
+                            type="submit" data-es="Iniciar Sesión" data-en="Log In">
+                            Iniciar Sesión
+                        </button>
+                    </form>
+                    <div class="mt-8 pt-8 border-t border-slate-100 dark:border-slate-800">
+                        <p class="text-center text-sm text-slate-custom">
+                            <span data-es="¿Aún no tiene una cuenta?" data-en="Don't have an account yet?">¿Aún no tiene
+                                una cuenta?</span> <br />
+                            <a class="text-primary font-bold hover:underline" href="#"
+                                data-es="Solicite su Auditoría Digital" data-en="Request your Digital Audit">Solicite su
+                                Auditoría Digital</a>
+                            <span data-es="para comenzar." data-en="to get started.">para comenzar.</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="mt-6 p-4 bg-primary/5 rounded-xl border border-primary/10">
+                    <div class="flex gap-3">
+                        <span class="material-symbols-outlined text-primary">support_agent</span>
+                        <div>
+                            <p class="text-sm font-bold text-obsidian dark:text-white" data-es="¿Necesita asistencia?"
+                                data-en="Need assistance?">¿Necesita asistencia?</p>
+                            <p class="text-xs text-slate-custom dark:text-slate-400 mt-1"
+                                data-es="Nuestros asesores en México están disponibles de 9:00 AM a 6:00 PM CST."
+                                data-en="Our advisors in Mexico are available from 9:00 AM to 6:00 PM CST.">Nuestros
+                                asesores en México
+                                están disponibles de 9:00 AM a 6:00 PM CST.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="mt-20 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-12">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <div class="size-6 bg-primary rounded flex items-center justify-center text-white">
+                    <span class="material-symbols-outlined text-[14px]">settings_input_component</span>
+                </div>
+                <span class="text-obsidian dark:text-white font-bold">OpsControl AI</span>
+            </div>
+            <p class="text-slate-custom dark:text-slate-500 text-sm"
+                data-es="© 2024 OpsControl AI. Todos los derechos reservados. Pagos procesados de forma segura."
+                data-en="© 2024 OpsControl AI. All rights reserved. Payments processed securely.">© 2024 OpsControl AI.
+                Todos los derechos
+                reservados. Pagos procesados de forma segura.</p>
+            <div class="flex gap-6">
+                <a class="text-slate-custom hover:text-primary text-sm font-medium"
+                    href="mailto:saul.hernandezv11@gmail.com" data-es="Contáctanos" data-en="Contact Us">Contáctanos</a>
+                <a class="text-slate-custom hover:text-primary text-sm font-medium"
+                    href="https://linkedin.com/company/opscontrol-ai">LinkedIn</a>
+                <a class="text-slate-custom hover:text-primary text-sm font-medium" href="#" data-es="Términos"
+                    data-en="Terms">Términos</a>
+            </div>
+        </div>
+        </div>
+    </footer>
+</body>
+
+</html>
