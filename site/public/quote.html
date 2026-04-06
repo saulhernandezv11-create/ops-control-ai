@@ -32,14 +32,23 @@
         }
     </script>
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
+        body { font-family: 'Inter', sans-serif; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
         }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.8; }
+        }
+        .float-slow { animation: float 6s ease-in-out infinite; }
+        .float-delayed { animation: float 8s ease-in-out 2s infinite; }
+        .pulse-glow { animation: pulse-glow 4s ease-in-out infinite; }
     </style>
     <script defer src="/_vercel/insights/script.js"></script>
 </head>
 
-<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<body class="bg-obsidian text-white min-h-screen flex flex-col">
     <script>
         let currentLang = localStorage.getItem('lang') || 'es';
         function applyLang(lang) {
@@ -55,36 +64,35 @@
         function toggleLang() { applyLang(currentLang === 'es' ? 'en' : 'es'); }
         document.addEventListener('DOMContentLoaded', () => applyLang(currentLang));
     </script>
+
     <!-- Sticky Header -->
-    <header
-        class="sticky top-0 z-50 w-full bg-white/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <header class="sticky top-0 z-50 w-full bg-obsidian/80 backdrop-blur-md border-b border-white/10">
         <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
             <div class="flex items-center gap-3">
                 <div class="size-10 bg-primary rounded-lg flex items-center justify-center text-white">
                     <span class="material-symbols-outlined text-2xl">insights</span>
                 </div>
-                <a href="index.html" class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">OpsControl AI</a>
+                <a href="index.html" class="text-xl font-bold tracking-tight text-white">OpsControl AI</a>
             </div>
             <nav class="hidden md:flex items-center gap-10">
-                <a class="text-sm font-semibold hover:text-primary transition-colors text-slate-600 dark:text-slate-300"
+                <a class="text-sm font-semibold hover:text-primary transition-colors text-slate-300"
                     href="index.html">Home</a>
-                <a class="text-sm font-semibold hover:text-primary transition-colors text-slate-600 dark:text-slate-300"
+                <a class="text-sm font-semibold hover:text-primary transition-colors text-slate-300"
                     href="solutions.html" data-es="Soluciones" data-en="Solutions">Soluciones</a>
                 <a class="text-sm font-semibold text-primary" href="quote.html"
                     data-es="Diagnóstico Gratis" data-en="Free Diagnostic">Diagnóstico Gratis</a>
-                <a class="text-sm font-semibold hover:text-primary transition-colors text-slate-600 dark:text-slate-300"
+                <a class="text-sm font-semibold hover:text-primary transition-colors text-slate-300"
                     href="payments.html" data-es="Pagos" data-en="Payments">Pagos</a>
             </nav>
             <div class="flex items-center gap-3">
-                <!-- Language Toggle -->
                 <button id="lang-toggle"
-                    class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-600 hover:border-primary hover:text-primary transition-all"
+                    class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/20 text-xs font-bold text-slate-300 hover:border-primary hover:text-primary transition-all"
                     onclick="toggleLang()" title="Switch language">
                     <span id="lang-label">EN</span>
                     <span class="material-symbols-outlined" style="font-size:14px">translate</span>
                 </button>
                 <a href="#diagnostico"
-                    class="bg-primary hover:bg-primary/90 text-white px-6 py-2.5 rounded-lg text-sm font-bold shadow-lg shadow-primary/20 transition-all"
+                    class="bg-primary hover:bg-primary/90 text-white px-6 py-2.5 rounded-lg text-sm font-bold shadow-lg shadow-primary/30 transition-all"
                     data-es="Diagnóstico Gratuito" data-en="Free Diagnostic">
                     Diagnóstico Gratuito
                 </a>
@@ -93,24 +101,35 @@
     </header>
 
     <main class="flex-grow">
-        <!-- Hero Section -->
-        <section class="py-16 px-6">
-            <div class="max-w-3xl mx-auto text-center">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-bold uppercase tracking-wider mb-6">
-                    <span class="material-symbols-outlined" style="font-size:16px">bolt</span>
+        <!-- Hero Section - Dark with visual flair -->
+        <section class="relative py-20 px-6 overflow-hidden">
+            <!-- Background decorative elements -->
+            <div class="absolute top-10 left-10 w-72 h-72 bg-primary/10 rounded-full blur-3xl float-slow"></div>
+            <div class="absolute bottom-10 right-10 w-96 h-96 bg-indigo-500/8 rounded-full blur-3xl float-delayed"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl pulse-glow"></div>
+
+            <div class="relative max-w-3xl mx-auto text-center">
+                <!-- Badge -->
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/20 border border-primary/30 text-primary text-xs font-bold uppercase tracking-wider mb-8">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+                    </span>
                     <span data-es="3 minutos — 100% gratuito" data-en="3 minutes — 100% free">3 minutos — 100% gratuito</span>
                 </div>
-                <h2 class="text-4xl md:text-5xl font-black text-slate-900 dark:text-white mb-6 leading-tight"
-                    data-es="Diagnóstico Operativo Gratuito"
-                    data-en="Free Operational Diagnostic">
-                    Diagnóstico Operativo Gratuito
+
+                <!-- Main heading -->
+                <h2 class="text-5xl md:text-6xl font-black text-white mb-6 leading-tight tracking-tight">
+                    <span data-es="Diagnóstico Operativo " data-en="Free Operational ">Diagnóstico Operativo </span><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-indigo-400" data-es="Gratuito" data-en="Diagnostic">Gratuito</span>
                 </h2>
-                <p class="text-lg md:text-xl text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl mx-auto mb-4"
+
+                <!-- Subtitle -->
+                <p class="text-xl md:text-2xl text-slate-300 leading-relaxed max-w-2xl mx-auto mb-4 font-medium"
                     data-es="Descubre qué le está costando dinero a tu agencia — y cómo arreglarlo."
                     data-en="Discover what's costing your agency money — and how to fix it.">
                     Descubre qué le está costando dinero a tu agencia — y cómo arreglarlo.
                 </p>
-                <p class="text-base text-slate-500 dark:text-slate-500 leading-relaxed max-w-xl mx-auto"
+                <p class="text-base text-slate-400 leading-relaxed max-w-xl mx-auto"
                     data-es="Responde 10 preguntas rápidas y te envío un análisis personalizado con los 3 cuellos de botella más críticos de tu negocio."
                     data-en="Answer 10 quick questions and we'll send you a personalized analysis with your business's 3 most critical bottlenecks.">
                     Responde 10 preguntas rápidas y te envío un análisis personalizado con los 3 cuellos de botella más críticos de tu negocio.
@@ -119,37 +138,48 @@
         </section>
 
         <!-- Trust Indicators -->
-        <section class="px-6 pb-8">
-            <div class="max-w-3xl mx-auto flex flex-wrap justify-center gap-6 md:gap-10">
-                <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
-                    <span class="material-symbols-outlined text-primary" style="font-size:20px">timer</span>
-                    <span class="text-sm font-medium" data-es="Solo 3 minutos" data-en="Only 3 minutes">Solo 3 minutos</span>
+        <section class="px-6 pb-10">
+            <div class="max-w-3xl mx-auto flex flex-wrap justify-center gap-8 md:gap-12">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-lg bg-primary/20 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary" style="font-size:18px">timer</span>
+                    </div>
+                    <span class="text-sm font-semibold text-slate-300" data-es="Solo 3 minutos" data-en="Only 3 minutes">Solo 3 minutos</span>
                 </div>
-                <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
-                    <span class="material-symbols-outlined text-primary" style="font-size:20px">verified_user</span>
-                    <span class="text-sm font-medium" data-es="Sin compromiso" data-en="No commitment">Sin compromiso</span>
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-lg bg-primary/20 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary" style="font-size:18px">verified_user</span>
+                    </div>
+                    <span class="text-sm font-semibold text-slate-300" data-es="Sin compromiso" data-en="No commitment">Sin compromiso</span>
                 </div>
-                <div class="flex items-center gap-2 text-slate-500 dark:text-slate-400">
-                    <span class="material-symbols-outlined text-primary" style="font-size:20px">mail</span>
-                    <span class="text-sm font-medium" data-es="Análisis en 24 hrs" data-en="Analysis in 24 hrs">Análisis en 24 hrs</span>
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-lg bg-primary/20 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary" style="font-size:18px">mail</span>
+                    </div>
+                    <span class="text-sm font-semibold text-slate-300" data-es="Análisis en 24 hrs" data-en="Analysis in 24 hrs">Análisis en 24 hrs</span>
                 </div>
             </div>
         </section>
 
         <!-- Tally Form Embed -->
-        <section id="diagnostico" class="px-6 pb-20">
-            <div class="max-w-3xl mx-auto bg-white dark:bg-slate-900/50 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
-                <iframe
-                    data-tally-src="https://tally.so/embed/obdY25?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1"
-                    loading="lazy"
-                    width="100%"
-                    height="600"
-                    frameborder="0"
-                    marginheight="0"
-                    marginwidth="0"
-                    title="Diagnóstico Operativo Gratuito"
-                    style="min-height: 600px;"
-                ></iframe>
+        <section id="diagnostico" class="px-6 pb-24">
+            <div class="max-w-3xl mx-auto relative">
+                <!-- Glow effect behind the form -->
+                <div class="absolute -inset-1 bg-gradient-to-r from-primary/30 via-indigo-500/20 to-primary/30 rounded-3xl blur-xl"></div>
+                <!-- Form container -->
+                <div class="relative bg-white rounded-2xl shadow-2xl shadow-primary/10 overflow-hidden border border-white/20">
+                    <iframe
+                        data-tally-src="https://tally.so/embed/obdY25?alignLeft=1&hideTitle=0&transparentBackground=0&dynamicHeight=1"
+                        loading="lazy"
+                        width="100%"
+                        height="600"
+                        frameborder="0"
+                        marginheight="0"
+                        marginwidth="0"
+                        title="Diagnóstico Operativo Gratuito"
+                        style="min-height: 600px;"
+                    ></iframe>
+                </div>
             </div>
         </section>
 
@@ -163,12 +193,44 @@
                 var s=d.createElement("script");s.src=w;s.onload=v;s.onerror=v;d.body.appendChild(s)
             }
         </script>
+
+        <!-- Social Proof Section -->
+        <section class="px-6 pb-20">
+            <div class="max-w-3xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white/5 border border-white/10 rounded-xl p-6 text-center hover:bg-white/10 transition-all">
+                        <div class="text-3xl font-black text-primary mb-2">80%</div>
+                        <p class="text-sm text-slate-400"
+                            data-es="de agencias tienen el mismo problema: el dueño ES la operación"
+                            data-en="of agencies have the same problem: the owner IS the operation">
+                            de agencias tienen el mismo problema: el dueño ES la operación
+                        </p>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-xl p-6 text-center hover:bg-white/10 transition-all">
+                        <div class="text-3xl font-black text-primary mb-2">15+</div>
+                        <p class="text-sm text-slate-400"
+                            data-es="horas/semana se pierden en tareas operativas manuales"
+                            data-en="hours/week are lost to manual operational tasks">
+                            horas/semana se pierden en tareas operativas manuales
+                        </p>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 rounded-xl p-6 text-center hover:bg-white/10 transition-all">
+                        <div class="text-3xl font-black text-primary mb-2">30</div>
+                        <p class="text-sm text-slate-400"
+                            data-es="días para sistematizar tu agencia con OPS CONTROL AI"
+                            data-en="days to systematize your agency with OPS CONTROL AI">
+                            días para sistematizar tu agencia con OPS CONTROL AI
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
     </main>
 
     <!-- Footer -->
-    <footer class="bg-obsidian text-slate-400 py-16 px-6">
+    <footer class="border-t border-white/10 text-slate-400 py-16 px-6">
         <div class="max-w-7xl mx-auto">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-slate-800 pb-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 border-b border-white/5 pb-12">
                 <div class="col-span-1 md:col-span-2">
                     <div class="flex items-center gap-2 text-white mb-6">
                         <span class="material-symbols-outlined">insights</span>
@@ -209,9 +271,7 @@
                 </div>
             </div>
             <div class="pt-8 flex flex-col md:flex-row justify-between items-center gap-6">
-                <p class="text-xs" data-es="&copy; 2025 OpsControl AI. Todos los derechos reservados."
-                    data-en="&copy; 2025 OpsControl AI. All rights reserved.">&copy; 2025 OpsControl AI. Todos los derechos
-                    reservados.</p>
+                <p class="text-xs">&copy; 2025 OpsControl AI. Todos los derechos reservados.</p>
                 <!-- WhatsApp Widget -->
                 <a class="fixed bottom-8 right-8 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform z-50 flex items-center justify-center group"
                     href="#">
