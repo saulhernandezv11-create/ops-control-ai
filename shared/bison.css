@@ -5,7 +5,8 @@ body { background: #0E1A15; color: #F2EFE8; overflow-x: hidden; }
 
 .font-display { font-family: "Cinzel", "Cormorant Garamond", serif; letter-spacing: .08em; }
 .hairline { border-color: rgba(201, 173, 124, 0.22); }
-.text-gradient { background: linear-gradient(100deg, #E8D6B0 0%, #C9AD7C 45%, #9C8456 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.text-gradient, .text-gradient > span { background: linear-gradient(100deg, #E8D6B0 0%, #C9AD7C 45%, #9C8456 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.rotator span { padding-right: .08em; }
 
 /* Scroll progress + header */
 #progress { position: fixed; top: 0; left: 0; height: 2px; width: 0; z-index: 60; background: linear-gradient(90deg, #9C8456, #E8D6B0); }
