@@ -22,8 +22,8 @@ body { background: #0E1A15; color: #F2EFE8; overflow-x: hidden; }
 .hero { position: relative; isolation: isolate; overflow: hidden; }
 .hero-media { position: absolute; inset: -4%; z-index: -2; background-size: cover; background-position: center; animation: kenburns 28s ease-in-out infinite alternate; }
 .hero-shade { position: absolute; inset: 0; z-index: -1; background:
-  linear-gradient(180deg, rgba(14,26,21,.50) 0%, rgba(14,26,21,.68) 55%, #0E1A15 100%),
-  linear-gradient(90deg, rgba(14,26,21,.92) 0%, rgba(14,26,21,.30) 75%); }
+  linear-gradient(180deg, rgba(14,26,21,.35) 0%, rgba(14,26,21,.50) 55%, #0E1A15 100%),
+  linear-gradient(90deg, rgba(14,26,21,.88) 0%, rgba(14,26,21,.15) 75%); }
 @keyframes kenburns { from { transform: scale(1) translate3d(0,0,0); } to { transform: scale(1.12) translate3d(-1.5%, -1.5%, 0); } }
 
 /* Photo fallback when an image is missing */
@@ -48,7 +48,7 @@ body { background: #0E1A15; color: #F2EFE8; overflow-x: hidden; }
 .card-photo:hover .photo { transform: scale(1.07); }
 
 /* Chips */
-.chip { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+.chip { white-space: nowrap; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
 .chip.live::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 999px; background: #C9AD7C; margin-right: 7px; vertical-align: middle; animation: pulse 2s ease-in-out infinite; }
 @keyframes pulse { 0%,100% { opacity: 1; box-shadow: 0 0 0 0 rgba(201,173,124,.6); } 50% { opacity: .6; box-shadow: 0 0 0 6px rgba(201,173,124,0); } }
 
