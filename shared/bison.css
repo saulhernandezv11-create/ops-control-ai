@@ -1,0 +1,14 @@
+html { scroll-behavior: smooth; }
+body { background: #0E1A15; color: #F2EFE8; }
+.hairline { border-color: rgba(201, 173, 124, 0.22); }
+.card { background: linear-gradient(160deg, rgba(32,37,37,0.85), rgba(20,36,29,0.85)); border: 1px solid rgba(201,173,124,0.18); transition: border-color .3s ease; }
+.card:hover { border-color: rgba(201,173,124,0.45); }
+.grain { background-image: radial-gradient(circle at 20% 10%, rgba(201,173,124,0.10), transparent 45%), radial-gradient(circle at 85% 30%, rgba(119,125,122,0.12), transparent 40%); }
+.chip { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; }
+.fade { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
+.fade.in { opacity: 1; transform: none; }
+details summary { cursor: pointer; list-style: none; }
+details summary::-webkit-details-marker { display: none; }
+details[open] .plus { transform: rotate(45deg); }
+.plus { transition: transform .2s ease; }
+@media (prefers-reduced-motion: reduce) { .fade { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }

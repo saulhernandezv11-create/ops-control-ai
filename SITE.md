@@ -1,28 +1,20 @@
-# Site Vision: OpsControl AI
+# Sites: Bison Group and Bison Solutions
 
-**Domain:** opscontrolai.com
-**Target Audience:** Traditional, high-margin B2B businesses in Mexico (Construction, Legal, Event Haciendas).
-**Tone:** Professional, Authoritative, Trustworthy, ROI-focused.
-**Project ID:** 17182195096378665827
+This repo feeds two Vercel projects. `scripts/select-site.sh` picks the folder by project at build time:
 
-## 1. Objective
-Enable operational efficiency for non-tech-savvy businesses through high-performance web design, automation, and cloud support.
+| Vercel project | Site | Folder |
+|---|---|---|
+| opscontrolai-landing | Bison Group (group landing) | `landing/public` |
+| ops-control-ai | Bison Solutions (services main page) | `site/public` |
 
-## 2. Core Messaging
-- "Turning outdated operations into automated, high-profit systems."
-- "Modernizing sales without the jargon."
-- "Websites that act as 24/7 sales representatives."
+`shared/` (brand tokens, styles, shared script, favicon) is copied into both.
+Links between the sites and the contact address live in `shared/site.js` (`BISON_LINKS`).
 
-## 3. Sitemap
-- [x] **Home** (`index.html`): Hero, Pain Points, Services, Social Proof.
-- [x] **Niche Solutions** (`solutions.html`): Dedicated sections for Construction, Legal, and Event Venues.
-- [x] **Interactive Quote** (`quote.html`): Multi-step dynamic lead qualification form.
-- [x] **Payments & Portal** (`payments.html`): Checkout for Digital Audits and Deposits.
+## Bison Group
+Units: Bison Solutions (operating), Bison Intelligence, Bison Systems (in development), Bison Ventures (future), Capital · Industries (long term).
 
-## 4. Roadmap
-1. [ ] Finalize Design System in `DESIGN.md`.
-2. [ ] Generate Home Page.
-3. [ ] Generate Niche Solutions Page.
-4. [ ] Generate Interactive Quote System.
-5. [ ] Generate Payments & Client Portal.
-6. [ ] Cross-page navigation and footer integration.
+## Bison Solutions
+CORE portfolio: CORE OPTIMIZE and CORE SHIELD (pilot program), CORE PULSE, CORE ENGINE, CORE FLOW (coming soon), CORE ONE (platform, in development).
+No prices, savings percentages or testimonials are published until they are validated with real clients.
+
+The previous OpsControl AI pages are in git history (before branch `bison-group-rebrand`).

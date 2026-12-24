@@ -1,6 +1,12 @@
 {
   "framework": null,
-  "buildCommand": null,
-  "installCommand": null,
-  "outputDirectory": "site/public"
+  "installCommand": "",
+  "buildCommand": "bash scripts/select-site.sh",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/solutions", "destination": "/", "permanent": false },
+    { "source": "/payments", "destination": "/", "permanent": false },
+    { "source": "/quote", "destination": "/", "permanent": false }
+  ]
 }

@@ -1,1035 +1,270 @@
 <!DOCTYPE html>
-<html class="dark" lang="es" id="html-root">
+<html lang="es">
 <head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>OpsControl AI — Automatización Operativa para B2B</title>
-    <meta name="description" content="Construimos el sistema operativo de tu empresa. Automatización, IA y flujos de trabajo que escalan tu negocio sin depender de ti cada día." />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <script id="tailwind-config">
-        tailwind.config = {
-            darkMode: "class",
-            theme: {
-                extend: {
-                    colors: {
-                        "bg-base": "#050A14",
-                        "bg-surface": "#0D1526",
-                        "accent": "#4F46E5",
-                        "accent-light": "#6366F1",
-                        "accent-glow": "#818CF8",
-                        "brand-orange": "#F97316",
-                        "brand-emerald": "#10B981",
-                    },
-                    fontFamily: { "sans": ["Inter", "sans-serif"] },
-                },
-            },
-        }
-    </script>
-    <style>
-        :root {
-            --accent: #4F46E5;
-            --accent-light: #6366F1;
-            --orange: #F97316;
-            --emerald: #10B981;
-            --bg-base: #050A14;
-            --bg-surface: #0D1526;
-        }
-        * { box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-base);
-            color: #F8FAFC;
-            overflow-x: hidden;
-        }
-        /* Gradient text */
-        .text-gradient {
-            background: linear-gradient(135deg, #6366F1 0%, #818CF8 40%, #F97316 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .text-gradient-blue {
-            background: linear-gradient(135deg, #818CF8 0%, #6366F1 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        /* Glass */
-        .glass {
-            background: rgba(17, 24, 39, 0.55);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-        }
-        .glass-card {
-            background: rgba(17, 24, 39, 0.55);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            border-radius: 1rem;
-            transition: all 0.3s ease;
-        }
-        .glass-card:hover {
-            border-color: rgba(79, 70, 229, 0.25);
-            transform: translateY(-4px);
-            box-shadow: 0 24px 64px rgba(79, 70, 229, 0.12);
-        }
-        /* Buttons */
-        .btn-primary {
-            background: linear-gradient(135deg, #4F46E5, #6366F1);
-            box-shadow: 0 0 28px rgba(79, 70, 229, 0.4);
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-        .btn-primary::before {
-            content: '';
-            position: absolute;
-            top: 0; left: -100%;
-            width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
-            transition: left 0.5s ease;
-        }
-        .btn-primary:hover::before { left: 100%; }
-        .btn-primary:hover {
-            box-shadow: 0 0 48px rgba(79, 70, 229, 0.65);
-            transform: translateY(-2px);
-        }
-        .btn-ghost {
-            border: 1px solid rgba(255,255,255,0.12);
-            background: rgba(255,255,255,0.03);
-            transition: all 0.3s ease;
-        }
-        .btn-ghost:hover {
-            border-color: rgba(79,70,229,0.4);
-            background: rgba(79,70,229,0.08);
-            transform: translateY(-2px);
-        }
-        /* Fade-in scroll animation */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(28px);
-            transition: opacity 0.7s ease, transform 0.7s ease;
-        }
-        .fade-in.visible { opacity: 1; transform: translateY(0); }
-        /* Header */
-        .header-glass {
-            background: rgba(5, 10, 20, 0.85);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-        }
-        /* Grid pattern */
-        .grid-bg {
-            background-image:
-                linear-gradient(rgba(79,70,229,0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(79,70,229,0.04) 1px, transparent 1px);
-            background-size: 60px 60px;
-        }
-        /* ROI Range slider */
-        input[type="range"] {
-            -webkit-appearance: none;
-            appearance: none;
-            background: rgba(79,70,229,0.15);
-            border-radius: 9999px;
-            height: 6px;
-            outline: none;
-            width: 100%;
-        }
-        input[type="range"]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            width: 20px; height: 20px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #4F46E5, #6366F1);
-            cursor: pointer;
-            box-shadow: 0 0 12px rgba(79,70,229,0.5);
-            border: 2px solid rgba(255,255,255,0.2);
-        }
-        /* Mobile menu */
-        #mobile-menu { display: none; }
-        #mobile-menu.open { display: block; }
-        /* Testimonial hover */
-        .testimonial-card {
-            background: linear-gradient(135deg, rgba(17,24,39,0.75), rgba(13,21,38,0.85));
-            border: 1px solid rgba(255,255,255,0.07);
-            border-radius: 1rem;
-            transition: all 0.3s ease;
-        }
-        .testimonial-card:hover {
-            border-color: rgba(79,70,229,0.25);
-            box-shadow: 0 20px 60px rgba(79,70,229,0.1);
-            transform: translateY(-4px);
-        }
-        /* Counter */
-        .counter { font-variant-numeric: tabular-nums; }
-    </style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bison Solutions — Ingeniería cloud con alcance fijo</title>
+<meta name="description" content="Bison Solutions, de Bison Group: optimización de costos de Azure, seguridad y gobernanza, monitoreo, arquitectura y automatización, con alcance fijo y entregables claros." />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="theme.js"></script>
+<link rel="stylesheet" href="bison.css" />
 </head>
-<body>
+<body class="font-sans antialiased">
 
-<!-- ── Language toggle ── -->
-<script>
-    let currentLang = localStorage.getItem('lang') || 'es';
-    function applyLang(lang) {
-        currentLang = lang;
-        localStorage.setItem('lang', lang);
-        document.getElementById('html-root').lang = lang;
-        ['lang-label','lang-label-mobile'].forEach(id => {
-            const el = document.getElementById(id);
-            if (el) el.textContent = lang === 'es' ? 'EN' : 'ES';
-        });
-        document.querySelectorAll('[data-es][data-en]').forEach(el => {
-            el.textContent = lang === 'es' ? el.dataset.es : el.dataset.en;
-        });
-    }
-    function toggleLang() { applyLang(currentLang === 'es' ? 'en' : 'es'); }
-    document.addEventListener('DOMContentLoaded', () => applyLang(currentLang));
-</script>
-
-<!-- ══════════════════════════════════════
-     HEADER
-══════════════════════════════════════ -->
-<header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
-    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
-        <!-- Logo -->
-        <a href="index.html" class="flex items-center gap-3 group">
-            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-accent to-accent-light flex items-center justify-center shadow-lg shadow-accent/30 transition-shadow group-hover:shadow-accent/50">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-                </svg>
-            </div>
-            <span class="text-white font-bold text-lg tracking-tight">OpsControl <span class="text-gradient-blue">AI</span></span>
-        </a>
-
-        <!-- Desktop Nav -->
-        <nav class="hidden md:flex items-center gap-8">
-            <a href="index.html"  class="text-sm font-medium text-white/90 hover:text-white transition-colors" data-es="Inicio" data-en="Home">Inicio</a>
-            <a href="solutions.html" class="text-sm font-medium text-white/55 hover:text-white transition-colors" data-es="Soluciones" data-en="Solutions">Soluciones</a>
-            <a href="quote.html"  class="text-sm font-medium text-white/55 hover:text-white transition-colors" data-es="Diagnóstico" data-en="Diagnostic">Diagnóstico</a>
-            <a href="payments.html" class="text-sm font-medium text-white/55 hover:text-white transition-colors" data-es="Precios" data-en="Pricing">Precios</a>
-        </nav>
-
-        <!-- Actions -->
-        <div class="flex items-center gap-3">
-            <button id="lang-toggle" onclick="toggleLang()"
-                class="hidden md:flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-white/10 text-xs font-bold text-white/50 hover:text-white hover:border-white/20 transition-all">
-                <span id="lang-label">EN</span>
-                <svg width="11" height="11" fill="currentColor" viewBox="0 0 24 24"><path d="M12.87 15.07l-2.54-2.51.03-.03c1.74-1.94 2.98-4.17 3.71-6.53H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg>
-            </button>
-            <a href="quote.html"
-                class="btn-primary text-white px-5 py-2.5 rounded-xl text-sm font-bold"
-                data-es="Agendar Llamada" data-en="Book a Call">
-                Agendar Llamada
-            </a>
-            <button onclick="document.getElementById('mobile-menu').classList.toggle('open')"
-                class="md:hidden p-2 rounded-lg border border-white/10 text-white/50 hover:text-white transition-colors">
-                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h14M3 12h14M3 18h14"/></svg>
-            </button>
-        </div>
-    </div>
-
-    <!-- Mobile menu -->
-    <div id="mobile-menu" class="md:hidden border-t border-white/05 px-6 py-4 space-y-3" style="background:rgba(5,10,20,0.95)">
-        <a href="index.html"     class="block py-2 text-sm font-medium text-white/90" data-es="Inicio" data-en="Home">Inicio</a>
-        <a href="solutions.html" class="block py-2 text-sm font-medium text-white/55" data-es="Soluciones" data-en="Solutions">Soluciones</a>
-        <a href="quote.html"     class="block py-2 text-sm font-medium text-white/55" data-es="Diagnóstico" data-en="Diagnostic">Diagnóstico</a>
-        <a href="payments.html"  class="block py-2 text-sm font-medium text-white/55" data-es="Precios" data-en="Pricing">Precios</a>
-        <button onclick="toggleLang()" class="mt-2 px-3 py-1.5 rounded-lg border border-white/10 text-xs font-bold text-white/50">
-            <span id="lang-label-mobile">EN</span>
-        </button>
-    </div>
+<header class="sticky top-0 z-50 backdrop-blur-md bg-green-deep/80 border-b hairline">
+  <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-3">
+      <span class="w-9 h-9 rounded-md border border-gold/60 flex items-center justify-center font-serif text-xl text-gold">B</span>
+      <span class="leading-tight">
+        <span class="block tracking-[0.25em] text-sm font-semibold">BISON SOLUTIONS</span>
+        <span class="block text-[10px] tracking-[0.2em] text-steel" data-en="A BISON GROUP COMPANY">UNA EMPRESA DE BISON GROUP</span>
+      </span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8 text-sm text-ivory/70">
+      <a href="#servicios" class="hover:text-gold" data-en="Services">Servicios</a>
+      <a href="#proceso" class="hover:text-gold" data-en="How we work">Cómo trabajamos</a>
+      <a href="#preguntas" class="hover:text-gold" data-en="FAQ">Preguntas</a>
+      <a href="#contacto" class="hover:text-gold" data-en="Contact">Contacto</a>
+    </nav>
+    <button id="lang-toggle" class="text-xs tracking-widest border hairline rounded px-3 py-1.5 text-ivory/80 hover:text-gold">EN</button>
+  </div>
 </header>
 
-<!-- ══════════════════════════════════════
-     HERO
-══════════════════════════════════════ -->
-<section class="relative min-h-screen flex items-center pt-20 overflow-hidden grid-bg">
-    <!-- Ambient glows -->
-    <div class="absolute top-1/4 left-1/3 w-96 h-96 rounded-full blur-[130px] pointer-events-none" style="background:rgba(79,70,229,0.18)"></div>
-    <div class="absolute top-1/3 right-1/4 w-80 h-80 rounded-full blur-[100px] pointer-events-none" style="background:rgba(249,115,22,0.08)"></div>
-    <div class="absolute bottom-0 left-0 right-0 h-px" style="background:linear-gradient(90deg,transparent,rgba(79,70,229,0.25),transparent)"></div>
+<main id="top">
 
-    <div class="max-w-7xl mx-auto px-6 py-20 relative z-10 w-full">
-        <div class="max-w-4xl mx-auto text-center">
-            <!-- Badge -->
-            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm font-medium mb-8 fade-in" style="color:#818CF8;border-color:rgba(79,70,229,0.2)">
-                <span class="relative flex h-2 w-2">
-                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style="background:#10B981"></span>
-                    <span class="relative inline-flex rounded-full h-2 w-2" style="background:#10B981"></span>
-                </span>
-                <span data-es="Automatización Operativa para B2B en México" data-en="B2B Operational Automation in Mexico">Automatización Operativa para B2B en México</span>
-            </div>
-
-            <!-- Headline -->
-            <h1 class="text-5xl md:text-7xl lg:text-8xl font-black leading-[1.0] tracking-tight mb-6 fade-in">
-                <span class="block text-white" data-es="Tu negocio" data-en="Your business">Tu negocio</span>
-                <span class="block text-white" data-es="depende de ti." data-en="depends on you.">depende de ti.</span>
-                <span class="block text-gradient" data-es="Eso es el problema." data-en="That's the problem.">Eso es el problema.</span>
-            </h1>
-
-            <!-- Subheadline -->
-            <p class="text-xl md:text-2xl leading-relaxed max-w-2xl mx-auto mb-10 fade-in" style="color:rgba(248,250,252,0.55)"
-                data-es="Construimos los sistemas de IA que liberan tu tiempo, eliminan el caos operativo y escalan tu empresa sin que seas el cuello de botella cada día."
-                data-en="We build the AI systems that free your time, eliminate operational chaos, and scale your company without you being the bottleneck every day.">
-                Construimos los sistemas de IA que liberan tu tiempo, eliminan el caos operativo y escalan tu empresa sin que seas el cuello de botella cada día.
-            </p>
-
-            <!-- CTAs -->
-            <div class="flex flex-col sm:flex-row gap-4 justify-center mb-16 fade-in">
-                <a href="quote.html"
-                    class="btn-primary text-white px-8 py-4 rounded-xl font-bold text-lg inline-flex items-center justify-center gap-2"
-                    data-es="Agendar Llamada Gratuita" data-en="Book Free Call">
-                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.8 11.7 19.79 19.79 0 011.72 3.08 2 2 0 013.71 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.91 8.74a16 16 0 006.29 6.29l1.81-1.05a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                    Agendar Llamada Gratuita
-                </a>
-                <a href="solutions.html"
-                    class="btn-ghost text-white/80 px-8 py-4 rounded-xl font-bold text-lg inline-flex items-center justify-center gap-2"
-                    data-es="Ver Cómo Funciona" data-en="See How It Works">
-                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4V8z"/></svg>
-                    Ver Cómo Funciona
-                </a>
-            </div>
-
-            <!-- Stats -->
-            <div class="grid grid-cols-3 gap-4 max-w-2xl mx-auto fade-in">
-                <div class="glass rounded-2xl p-4 text-center">
-                    <div class="text-3xl font-black text-white counter" data-target="40" data-suffix="%+">0%</div>
-                    <div class="text-xs font-medium mt-1" style="color:rgba(248,250,252,0.4)" data-es="Tiempo recuperado" data-en="Time recovered">Tiempo recuperado</div>
-                </div>
-                <div class="glass rounded-2xl p-4 text-center">
-                    <div class="text-3xl font-black text-gradient-blue counter" data-target="3" data-suffix="x">0x</div>
-                    <div class="text-xs font-medium mt-1" style="color:rgba(248,250,252,0.4)" data-es="Velocidad operativa" data-en="Operational speed">Velocidad operativa</div>
-                </div>
-                <div class="glass rounded-2xl p-4 text-center">
-                    <div class="text-3xl font-black counter" style="color:#10B981" data-target="90" data-suffix="%">0%</div>
-                    <div class="text-xs font-medium mt-1" style="color:rgba(248,250,252,0.4)" data-es="Menos errores manuales" data-en="Fewer manual errors">Menos errores manuales</div>
-                </div>
-            </div>
-        </div>
+<!-- Hero -->
+<section class="grain">
+  <div class="max-w-6xl mx-auto px-6 pt-24 pb-24 md:pt-32 md:pb-32 grid lg:grid-cols-5 gap-12 items-center">
+    <div class="lg:col-span-3">
+      <p class="chip inline-block border hairline text-gold mb-8" data-en="Cloud · FinOps · Security · Automation">Nube · FinOps · Seguridad · Automatización</p>
+      <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl leading-[1.04] font-semibold" data-en="Cloud engineering with fixed scope and results you can measure.">Ingeniería cloud con alcance fijo y resultados que se pueden medir.</h1>
+      <p class="mt-7 max-w-xl text-lg text-ivory/75 leading-relaxed" data-en="We review, secure and automate your cloud through closed-scope projects, transparent pricing and clear deliverables. We start with Azure.">Revisamos, aseguramos y automatizamos tu nube con proyectos de alcance cerrado, precio transparente y entregables claros. Empezamos por Azure.</p>
+      <div class="mt-10 flex flex-wrap gap-4">
+        <a data-link="email" data-subject="Diagnóstico Bison Solutions" href="#" class="bg-gold text-green-deep font-semibold px-6 py-3 rounded-md hover:bg-gold-soft transition" data-en="Request a diagnostic">Solicita un diagnóstico</a>
+        <a href="#servicios" class="border hairline px-6 py-3 rounded-md text-ivory/85 hover:border-gold/60" data-en="See services">Ver servicios</a>
+      </div>
     </div>
-
-    <!-- Scroll indicator -->
-    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-30">
-        <span class="text-xs font-medium" style="color:rgba(248,250,252,0.5)" data-es="Desplázate" data-en="Scroll">Desplázate</span>
-        <div class="w-px h-10" style="background:linear-gradient(to bottom, rgba(248,250,252,0.3), transparent)"></div>
+    <div class="lg:col-span-2">
+      <div class="card rounded-xl p-7">
+        <p class="text-xs tracking-[0.2em] text-gold uppercase" data-en="What you get from a diagnostic">Lo que recibes en un diagnóstico</p>
+        <ul class="mt-5 space-y-4 text-sm text-ivory/80">
+          <li class="flex gap-3"><span class="text-gold">—</span><span data-en="A baseline of your current spend and setup.">Una línea base de tu gasto y configuración actual.</span></li>
+          <li class="flex gap-3"><span class="text-gold">—</span><span data-en="Findings ranked by impact, effort and risk.">Hallazgos priorizados por impacto, esfuerzo y riesgo.</span></li>
+          <li class="flex gap-3"><span class="text-gold">—</span><span data-en="A 30-day plan: what to check, who acts, how to confirm the result.">Un plan de 30 días: qué validar, quién actúa y cómo comprobar el resultado.</span></li>
+          <li class="flex gap-3"><span class="text-gold">—</span><span data-en="Temporary, read-only access. You keep control.">Acceso temporal y de solo lectura. Tú conservas el control.</span></li>
+        </ul>
+      </div>
     </div>
+  </div>
 </section>
 
-<!-- ══════════════════════════════════════
-     PAIN POINTS
-══════════════════════════════════════ -->
-<section class="py-28 relative overflow-hidden" style="background:linear-gradient(180deg,#050A14 0%,#0A0F1E 100%)">
-    <div class="max-w-7xl mx-auto px-6">
-        <div class="text-center mb-16 fade-in">
-            <p class="text-sm font-bold uppercase tracking-[0.2em] mb-4" style="color:#F97316" data-es="El Problema Real" data-en="The Real Problem">El Problema Real</p>
-            <h2 class="text-4xl md:text-6xl font-black text-white leading-tight mb-6"
-                data-es="Estás atrapado siendo el cuello de botella de tu propia empresa."
-                data-en="You're trapped being the bottleneck of your own company.">
-                Estás atrapado siendo el cuello<br class="hidden md:block"/> de botella de tu propia empresa.
-            </h2>
-            <p class="text-lg max-w-2xl mx-auto" style="color:rgba(248,250,252,0.45)"
-                data-es="Reconoces esto en tu día a día. No lo estás imaginando."
-                data-en="You recognize this in your daily life. You're not imagining it.">
-                Reconoces esto en tu día a día. No lo estás imaginando.
-            </p>
+<!-- Services -->
+<section id="servicios" class="border-t hairline">
+  <div class="max-w-6xl mx-auto px-6 py-24">
+    <p class="chip inline-block text-gold border hairline mb-5" data-en="Services">Servicios</p>
+    <h2 class="font-serif text-4xl md:text-5xl font-semibold max-w-3xl" data-en="The CORE portfolio">El portafolio CORE</h2>
+    <p class="mt-5 max-w-2xl text-ivory/70 leading-relaxed" data-en="Each service has a defined scope, deliverables and exclusions before we start. Price is fixed per project and quoted after a scoping call.">Cada servicio tiene alcance, entregables y exclusiones definidos antes de empezar. El precio es fijo por proyecto y se cotiza después de una llamada de alcance.</p>
+
+    <div class="mt-14 grid md:grid-cols-2 gap-6">
+      <!-- OPTIMIZE -->
+      <article class="card rounded-xl p-8 fade">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="font-serif text-3xl font-semibold">CORE OPTIMIZE</h3>
+          <span class="chip bg-gold/15 text-gold border border-gold/40" data-en="Pilot program">Programa piloto</span>
         </div>
+        <p class="mt-2 text-gold-soft text-sm" data-en="Azure cost and operations diagnostic">Diagnóstico de costos y operación de Azure</p>
+        <p class="mt-4 text-ivory/75 leading-relaxed" data-en="Understand what is driving your Azure spend and leave with a 30-day action plan.">Entiende qué está elevando tu gasto de Azure y sal de la revisión con un plan de acción de 30 días.</p>
+        <ul class="mt-5 space-y-2 text-sm text-ivory/70">
+          <li data-en="• 1 tenant and up to 2 subscriptions, up to 90 days of cost data.">• 1 tenant y hasta 2 suscripciones, hasta 90 días de costos.</li>
+          <li data-en="• Spend by service and resource group, tag coverage, budgets and alerts.">• Gasto por servicio y grupo de recursos, etiquetas, presupuestos y alertas.</li>
+          <li data-en="• Up to five prioritized findings, each with its estimated saving.">• Hasta cinco hallazgos priorizados, cada uno con su ahorro estimado.</li>
+          <li data-en="• Kickoff session and results presentation.">• Sesión de arranque y presentación de resultados.</li>
+        </ul>
+      </article>
 
-        <div class="grid md:grid-cols-3 gap-6">
-            <!-- Pain 1 -->
-            <div class="glass-card p-8 fade-in">
-                <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6" style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.2)">
-                    <svg width="22" height="22" fill="none" stroke="#EF4444" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-                </div>
-                <h3 class="text-xl font-bold text-white mb-3" data-es="Nunca Hay Suficiente Tiempo" data-en="Never Enough Time">Nunca Hay Suficiente Tiempo</h3>
-                <p class="text-sm leading-relaxed mb-6" style="color:rgba(248,250,252,0.45)"
-                    data-es="Tu día se va en apagar incendios. Reuniones, correos, resolver problemas que deberían resolverse solos. Lo que realmente importa quedó sin hacer."
-                    data-en="Your day disappears putting out fires. Meetings, emails, solving problems that should solve themselves. What actually mattered didn't get done.">
-                    Tu día se va en apagar incendios. Reuniones, correos, resolver problemas que deberían resolverse solos. Lo que realmente importa quedó sin hacer.
-                </p>
-                <div class="pt-5 border-t" style="border-color:rgba(255,255,255,0.05)">
-                    <span class="text-sm font-semibold" style="color:#F87171" data-es="→ Promedio: 15 hrs/semana perdidas" data-en="→ Average: 15 hrs/week lost">→ Promedio: 15 hrs/semana perdidas</span>
-                </div>
-            </div>
-
-            <!-- Pain 2 -->
-            <div class="glass-card p-8 fade-in" style="transition-delay:.1s">
-                <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6" style="background:rgba(249,115,22,0.1);border:1px solid rgba(249,115,22,0.2)">
-                    <svg width="22" height="22" fill="none" stroke="#F97316" stroke-width="2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                </div>
-                <h3 class="text-xl font-bold text-white mb-3" data-es="Caos Operativo Constante" data-en="Constant Operational Chaos">Caos Operativo Constante</h3>
-                <p class="text-sm leading-relaxed mb-6" style="color:rgba(248,250,252,0.45)"
-                    data-es="Información dispersa en WhatsApp, Excel, correos y notas. Nadie sabe qué está pasando. Los errores se repiten. Los clientes se pierden entre las grietas."
-                    data-en="Information scattered across WhatsApp, Excel, emails, and notes. Nobody knows what's happening. Errors repeat. Customers fall through the cracks.">
-                    Información dispersa en WhatsApp, Excel, correos y notas. Nadie sabe qué está pasando. Los errores se repiten. Los clientes se pierden entre las grietas.
-                </p>
-                <div class="pt-5 border-t" style="border-color:rgba(255,255,255,0.05)">
-                    <span class="text-sm font-semibold" style="color:#F97316" data-es="→ 23% de ventas perdidas por falta de seguimiento" data-en="→ 23% of sales lost due to lack of follow-up">→ 23% de ventas perdidas por falta de seguimiento</span>
-                </div>
-            </div>
-
-            <!-- Pain 3 -->
-            <div class="glass-card p-8 fade-in" style="transition-delay:.2s">
-                <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-6" style="background:rgba(234,179,8,0.1);border:1px solid rgba(234,179,8,0.2)">
-                    <svg width="22" height="22" fill="none" stroke="#EAB308" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-                </div>
-                <h3 class="text-xl font-bold text-white mb-3" data-es="El Crecimiento Te Paraliza" data-en="Growth Paralyzes You">El Crecimiento Te Paraliza</h3>
-                <p class="text-sm leading-relaxed mb-6" style="color:rgba(248,250,252,0.45)"
-                    data-es="Cada cliente nuevo es más carga. Contratar más gente amplifica el caos. Sin sistemas, escalar significa más problemas, no más ingresos."
-                    data-en="Each new client means more burden. Hiring more people amplifies the chaos. Without systems, scaling means more problems, not more revenue.">
-                    Cada cliente nuevo es más carga. Contratar más gente amplifica el caos. Sin sistemas, escalar significa más problemas, no más ingresos.
-                </p>
-                <div class="pt-5 border-t" style="border-color:rgba(255,255,255,0.05)">
-                    <span class="text-sm font-semibold" style="color:#EAB308" data-es="→ 70% de negocios estancan sin sistemas" data-en="→ 70% of businesses stagnate without systems">→ 70% de negocios estancan sin sistemas</span>
-                </div>
-            </div>
+      <!-- SHIELD -->
+      <article class="card rounded-xl p-8 fade">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="font-serif text-3xl font-semibold">CORE SHIELD</h3>
+          <span class="chip bg-gold/15 text-gold border border-gold/40" data-en="Pilot program">Programa piloto</span>
         </div>
+        <p class="mt-2 text-gold-soft text-sm" data-en="Security, governance and compliance">Seguridad, gobernanza y cumplimiento</p>
+        <p class="mt-4 text-ivory/75 leading-relaxed" data-en="A review of your cloud's security and governance controls, each one backed by evidence.">Una revisión de los controles de seguridad y gobernanza de tu nube, cada uno respaldado con evidencia.</p>
+        <ul class="mt-5 space-y-2 text-sm text-ivory/70">
+          <li data-en="• Identity, network exposure, data protection and policies.">• Identidades, exposición de red, protección de datos y políticas.</li>
+          <li data-en="• Every control reviewed with evidence, not a findings quota.">• Todos los controles revisados con evidencia, sin cuotas de hallazgos.</li>
+          <li data-en="• Prioritized remediation plan for your team.">• Plan de remediación priorizado para tu equipo.</li>
+          <li data-en="• Read-only access (Reader and Security Reader).">• Acceso de solo lectura (Reader y Security Reader).</li>
+        </ul>
+      </article>
+
+      <!-- PULSE -->
+      <article class="card rounded-xl p-7 fade">
+        <div class="flex items-center justify-between gap-3">
+          <h3 class="font-serif text-2xl font-semibold">CORE PULSE</h3>
+          <span class="chip border hairline text-ivory/70" data-en="Coming soon">Próximamente</span>
+        </div>
+        <p class="mt-2 text-gold-soft text-sm" data-en="Monitoring and observability">Monitoreo y observabilidad</p>
+        <p class="mt-3 text-ivory/70 text-sm leading-relaxed" data-en="Ongoing monthly follow-up of cost, health and alerts so changes don't go unnoticed.">Seguimiento mensual de costos, salud y alertas para que ningún cambio pase desapercibido.</p>
+      </article>
+
+      <!-- ENGINE -->
+      <article class="card rounded-xl p-7 fade">
+        <div class="flex items-center justify-between gap-3">
+          <h3 class="font-serif text-2xl font-semibold">CORE ENGINE</h3>
+          <span class="chip border hairline text-ivory/70" data-en="Coming soon">Próximamente</span>
+        </div>
+        <p class="mt-2 text-gold-soft text-sm" data-en="Architecture and engineering">Arquitectura e ingeniería</p>
+        <p class="mt-3 text-ivory/70 text-sm leading-relaxed" data-en="Design and build of cloud foundations, such as an Azure Landing Zone, with infrastructure as code.">Diseño y construcción de bases en la nube, como una Azure Landing Zone, con infraestructura como código.</p>
+      </article>
+
+      <!-- FLOW -->
+      <article class="card rounded-xl p-7 fade">
+        <div class="flex items-center justify-between gap-3">
+          <h3 class="font-serif text-2xl font-semibold">CORE FLOW</h3>
+          <span class="chip border hairline text-ivory/70" data-en="Coming soon">Próximamente</span>
+        </div>
+        <p class="mt-2 text-gold-soft text-sm" data-en="AI process automation">Automatización de procesos con IA</p>
+        <p class="mt-3 text-ivory/70 text-sm leading-relaxed" data-en="Automate the repetitive work of operations and IT with workflows and AI agents.">Automatización del trabajo repetitivo de operación y TI con flujos y agentes de IA.</p>
+      </article>
+
+      <!-- ONE -->
+      <article class="card rounded-xl p-7 fade">
+        <div class="flex items-center justify-between gap-3">
+          <h3 class="font-serif text-2xl font-semibold">CORE ONE</h3>
+          <span class="chip border hairline text-ivory/50" data-en="In development">En desarrollo</span>
+        </div>
+        <p class="mt-2 text-gold-soft text-sm" data-en="Platform">Plataforma</p>
+        <p class="mt-3 text-ivory/70 text-sm leading-relaxed" data-en="Our own platform, built with Bison Systems from what repeats across these services.">Plataforma propia, construida con Bison Systems a partir de lo que se repite en estos servicios.</p>
+      </article>
     </div>
+  </div>
 </section>
 
-<!-- ══════════════════════════════════════
-     SOLUTION
-══════════════════════════════════════ -->
-<section class="py-28 relative overflow-hidden" style="background:#0D1526">
-    <div class="absolute inset-0 pointer-events-none" style="background:linear-gradient(135deg,rgba(79,70,229,0.04),transparent,rgba(249,115,22,0.04))"></div>
-    <div class="max-w-7xl mx-auto px-6 relative z-10">
-        <div class="grid lg:grid-cols-2 gap-20 items-center">
-            <!-- Text -->
-            <div class="fade-in">
-                <p class="text-sm font-bold uppercase tracking-[0.2em] mb-4" style="color:#4F46E5" data-es="La Solución" data-en="The Solution">La Solución</p>
-                <h2 class="text-4xl md:text-5xl font-black text-white leading-tight mb-6">
-                    <span data-es="El Sistema OpsControl:" data-en="The OpsControl System:">El Sistema OpsControl:</span><br/>
-                    <span class="text-gradient" data-es="Tu empresa, en piloto automático." data-en="Your company, on autopilot.">Tu empresa, en piloto automático.</span>
-                </h2>
-                <p class="text-lg leading-relaxed mb-8" style="color:rgba(248,250,252,0.55)"
-                    data-es="No vendemos software. Construimos el sistema operativo de tu empresa: flujos de trabajo inteligentes, automatizaciones de IA y procesos claros que funcionan sin ti."
-                    data-en="We don't sell software. We build your company's operating system: intelligent workflows, AI automations, and clear processes that work without you.">
-                    No vendemos software. Construimos el sistema operativo de tu empresa: flujos de trabajo inteligentes, automatizaciones de IA y procesos claros que funcionan sin ti.
-                </p>
-
-                <div class="space-y-4">
-                    <div class="flex items-start gap-4">
-                        <div class="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3)">
-                            <svg width="12" height="12" fill="none" stroke="#10B981" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
-                        </div>
-                        <div>
-                            <span class="text-white font-semibold" data-es="Auditoría operativa completa" data-en="Complete operational audit">Auditoría operativa completa</span>
-                            <span class="text-sm block mt-0.5" style="color:rgba(248,250,252,0.45)" data-es="Mapeamos cada proceso, cuello de botella y oportunidad de automatización." data-en="We map every process, bottleneck, and automation opportunity.">Mapeamos cada proceso, cuello de botella y oportunidad de automatización.</span>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-4">
-                        <div class="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3)">
-                            <svg width="12" height="12" fill="none" stroke="#10B981" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
-                        </div>
-                        <div>
-                            <span class="text-white font-semibold" data-es="Diseño del sistema a medida" data-en="Custom system design">Diseño del sistema a medida</span>
-                            <span class="text-sm block mt-0.5" style="color:rgba(248,250,252,0.45)" data-es="Flujos de trabajo específicos para tu industria y modelo de negocio." data-en="Workflows specific to your industry and business model.">Flujos de trabajo específicos para tu industria y modelo de negocio.</span>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-4">
-                        <div class="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3)">
-                            <svg width="12" height="12" fill="none" stroke="#10B981" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
-                        </div>
-                        <div>
-                            <span class="text-white font-semibold" data-es="Implementación y capacitación" data-en="Implementation and training">Implementación y capacitación</span>
-                            <span class="text-sm block mt-0.5" style="color:rgba(248,250,252,0.45)" data-es="Instalamos, probamos y entrenamos a tu equipo. No necesitas ser técnico." data-en="We install, test, and train your team. You don't need to be technical.">Instalamos, probamos y entrenamos a tu equipo. No necesitas ser técnico.</span>
-                        </div>
-                    </div>
-                    <div class="flex items-start gap-4">
-                        <div class="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5" style="background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3)">
-                            <svg width="12" height="12" fill="none" stroke="#10B981" stroke-width="2.5" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
-                        </div>
-                        <div>
-                            <span class="text-white font-semibold" data-es="Optimización continua" data-en="Continuous optimization">Optimización continua</span>
-                            <span class="text-sm block mt-0.5" style="color:rgba(248,250,252,0.45)" data-es="Monitoreamos resultados y mejoramos el sistema conforme crece tu empresa." data-en="We monitor results and improve the system as your company grows.">Monitoreamos resultados y mejoramos el sistema conforme crece tu empresa.</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Visual -->
-            <div class="fade-in relative">
-                <div class="absolute -inset-8 rounded-3xl blur-2xl pointer-events-none" style="background:linear-gradient(135deg,rgba(79,70,229,0.1),rgba(249,115,22,0.05))"></div>
-                <div class="relative glass rounded-2xl overflow-hidden" style="border-color:rgba(79,70,229,0.12)">
-                    <img src="assets/data-expansion.png"
-                         alt="OpsControl AI — panel de control operativo con datos en tiempo real"
-                         class="w-full h-80 object-cover object-top" />
-                    <div class="p-6 border-t" style="border-color:rgba(255,255,255,0.05)">
-                        <div class="flex items-center justify-between">
-                            <div>
-                                <p class="text-white font-bold" data-es="Dashboard Operativo" data-en="Operational Dashboard">Dashboard Operativo</p>
-                                <p class="text-sm mt-0.5" style="color:rgba(248,250,252,0.4)" data-es="Visibilidad total en tiempo real" data-en="Total visibility in real time">Visibilidad total en tiempo real</p>
-                            </div>
-                            <div class="px-3 py-1 rounded-full text-xs font-bold" style="background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.25);color:#10B981">LIVE</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+<!-- Who it's for -->
+<section class="border-t hairline bg-iron/40">
+  <div class="max-w-6xl mx-auto px-6 py-24">
+    <p class="chip inline-block text-gold border hairline mb-5" data-en="Who it's for">Para quién</p>
+    <h2 class="font-serif text-4xl md:text-5xl font-semibold max-w-3xl" data-en="Teams that run on the cloud and need clear answers.">Equipos que viven en la nube y necesitan respuestas claras.</h2>
+    <div class="mt-12 grid md:grid-cols-3 gap-6">
+      <div class="card rounded-xl p-7 fade">
+        <h3 class="font-semibold text-lg" data-en="Mid-size companies on Azure">Empresas medianas con Azure</h3>
+        <p class="mt-3 text-sm text-ivory/65 leading-relaxed" data-en="Recurring cloud spend that is hard to explain or allocate, and no dedicated optimization specialist.">Gasto recurrente en la nube difícil de explicar o asignar, y sin un especialista dedicado a optimizarlo.</p>
+      </div>
+      <div class="card rounded-xl p-7 fade">
+        <h3 class="font-semibold text-lg" data-en="Software and SaaS agencies">Agencias de software y SaaS</h3>
+        <p class="mt-3 text-sm text-ivory/65 leading-relaxed" data-en="Several client environments to keep secure and under budget at the same time.">Varios ambientes de clientes que mantener seguros y dentro de presupuesto al mismo tiempo.</p>
+      </div>
+      <div class="card rounded-xl p-7 fade">
+        <h3 class="font-semibold text-lg" data-en="MSPs and consultancies">MSPs y consultoras</h3>
+        <p class="mt-3 text-sm text-ivory/65 leading-relaxed" data-en="Partners who want to offer FinOps and cloud security to their own clients, with our engineering behind them.">Socios que quieren ofrecer FinOps y seguridad cloud a sus clientes, con nuestra ingeniería detrás.</p>
+      </div>
     </div>
+  </div>
 </section>
 
-<!-- ══════════════════════════════════════
-     ROI CALCULATOR
-══════════════════════════════════════ -->
-<section class="py-28 relative overflow-hidden" style="background:linear-gradient(180deg,#0A0F1E 0%,#050A14 100%)">
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-2xl h-80 rounded-full blur-[100px] pointer-events-none" style="background:rgba(79,70,229,0.09)"></div>
-    <div class="max-w-5xl mx-auto px-6 relative z-10">
-        <div class="text-center mb-16 fade-in">
-            <p class="text-sm font-bold uppercase tracking-[0.2em] mb-4" style="color:#F97316" data-es="Calculadora de ROI" data-en="ROI Calculator">Calculadora de ROI</p>
-            <h2 class="text-4xl md:text-6xl font-black text-white mb-6"
-                data-es="¿Cuánto te está costando el caos?"
-                data-en="How much is the chaos costing you?">
-                ¿Cuánto te está costando el caos?
-            </h2>
-            <p class="text-lg max-w-xl mx-auto" style="color:rgba(248,250,252,0.45)"
-                data-es="Mueve los sliders para ver tu ahorro potencial con OpsControl AI."
-                data-en="Move the sliders to see your potential savings with OpsControl AI.">
-                Mueve los sliders para ver tu ahorro potencial con OpsControl AI.
-            </p>
-        </div>
-
-        <div class="glass rounded-3xl p-8 md:p-12 fade-in" style="border-color:rgba(79,70,229,0.12)">
-            <div class="grid md:grid-cols-2 gap-12">
-                <!-- Inputs -->
-                <div class="space-y-8">
-                    <div>
-                        <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-semibold" style="color:rgba(248,250,252,0.75)" data-es="Número de empleados" data-en="Number of employees">Número de empleados</label>
-                            <span class="font-black text-lg" style="color:#4F46E5" id="emp-val">10</span>
-                        </div>
-                        <input type="range" id="emp-slider" min="2" max="100" value="10" step="1" oninput="calcROI()" />
-                        <div class="flex justify-between text-xs mt-1" style="color:rgba(248,250,252,0.25)"><span>2</span><span>100</span></div>
-                    </div>
-
-                    <div>
-                        <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-semibold" style="color:rgba(248,250,252,0.75)" data-es="Costo por hora promedio (MXN)" data-en="Average hourly cost (MXN)">Costo por hora promedio (MXN)</label>
-                            <span class="font-black text-lg" style="color:#4F46E5" id="cost-val">$150</span>
-                        </div>
-                        <input type="range" id="cost-slider" min="50" max="1000" value="150" step="10" oninput="calcROI()" />
-                        <div class="flex justify-between text-xs mt-1" style="color:rgba(248,250,252,0.25)"><span>$50</span><span>$1,000</span></div>
-                    </div>
-
-                    <div>
-                        <div class="flex justify-between items-center mb-3">
-                            <label class="text-sm font-semibold" style="color:rgba(248,250,252,0.75)" data-es="Horas perdidas por empleado/semana" data-en="Hours wasted per employee/week">Horas perdidas por empleado/semana</label>
-                            <span class="font-black text-lg" style="color:#4F46E5" id="hrs-val">8 hrs</span>
-                        </div>
-                        <input type="range" id="hrs-slider" min="1" max="40" value="8" step="1" oninput="calcROI()" />
-                        <div class="flex justify-between text-xs mt-1" style="color:rgba(248,250,252,0.25)"><span>1 hr</span><span>40 hrs</span></div>
-                    </div>
-
-                    <p class="text-xs italic" style="color:rgba(248,250,252,0.25)" data-es="*Estimación basada en el promedio de empresas B2B en México." data-en="*Estimate based on the average for B2B companies in Mexico.">*Estimación basada en el promedio de empresas B2B en México.</p>
-                </div>
-
-                <!-- Results -->
-                <div class="flex flex-col justify-between gap-4">
-                    <div class="glass rounded-2xl p-5" style="border-color:rgba(255,255,255,0.05)">
-                        <p class="text-xs font-semibold uppercase tracking-wider mb-1" style="color:rgba(248,250,252,0.35)" data-es="Ahorro semanal" data-en="Weekly savings">Ahorro semanal</p>
-                        <p class="text-3xl font-black" style="color:#10B981" id="roi-weekly">$12,000</p>
-                    </div>
-                    <div class="glass rounded-2xl p-5 relative overflow-hidden" style="border-color:rgba(79,70,229,0.2);background:linear-gradient(135deg,rgba(79,70,229,0.06),rgba(17,24,39,0.6))">
-                        <p class="text-xs font-semibold uppercase tracking-wider mb-1 relative" style="color:rgba(79,70,229,0.6)" data-es="Ahorro mensual" data-en="Monthly savings">Ahorro mensual</p>
-                        <p class="text-4xl font-black text-white relative" id="roi-monthly">$48,000</p>
-                    </div>
-                    <div class="rounded-2xl p-5" style="background:linear-gradient(135deg,rgba(249,115,22,0.1),transparent);border:1px solid rgba(249,115,22,0.2)">
-                        <p class="text-xs font-semibold uppercase tracking-wider mb-1" style="color:rgba(249,115,22,0.6)" data-es="Ahorro anual estimado" data-en="Estimated annual savings">Ahorro anual estimado</p>
-                        <p class="text-5xl font-black" style="color:#F97316" id="roi-annual">$576,000</p>
-                    </div>
-
-                    <a href="quote.html"
-                        class="btn-primary text-white px-6 py-4 rounded-xl font-bold text-center"
-                        data-es="Quiero Recuperar Este Dinero →" data-en="I Want to Recover This Money →">
-                        Quiero Recuperar Este Dinero →
-                    </a>
-                </div>
-            </div>
-        </div>
+<!-- Process -->
+<section id="proceso" class="border-t hairline">
+  <div class="max-w-6xl mx-auto px-6 py-24">
+    <p class="chip inline-block text-gold border hairline mb-5" data-en="How we work">Cómo trabajamos</p>
+    <h2 class="font-serif text-4xl md:text-5xl font-semibold max-w-3xl" data-en="Four steps, no surprises.">Cuatro pasos, sin sorpresas.</h2>
+    <div class="mt-14 grid md:grid-cols-4 gap-8">
+      <div class="fade">
+        <p class="font-serif text-5xl text-gold">01</p>
+        <h3 class="mt-3 font-semibold text-lg" data-en="Scoping call">Llamada de alcance</h3>
+        <p class="mt-2 text-sm text-ivory/65 leading-relaxed" data-en="We agree on what we review, what we deliver and what is out of scope. Then you get a fixed quote.">Acordamos qué revisamos, qué entregamos y qué queda fuera. Después recibes una cotización fija.</p>
+      </div>
+      <div class="fade">
+        <p class="font-serif text-5xl text-gold">02</p>
+        <h3 class="mt-3 font-semibold text-lg" data-en="Read-only access">Acceso de solo lectura</h3>
+        <p class="mt-2 text-sm text-ivory/65 leading-relaxed" data-en="Authorized exports or temporary read-only roles, at the smallest scope needed. We never ask for passwords.">Exportaciones autorizadas o roles temporales de solo lectura, al menor alcance posible. Nunca pedimos contraseñas.</p>
+      </div>
+      <div class="fade">
+        <p class="font-serif text-5xl text-gold">03</p>
+        <h3 class="mt-3 font-semibold text-lg" data-en="Analysis">Análisis</h3>
+        <p class="mt-2 text-sm text-ivory/65 leading-relaxed" data-en="We check every finding with the owner of each workload before recommending a change.">Validamos cada hallazgo con el responsable de cada carga antes de recomendar un cambio.</p>
+      </div>
+      <div class="fade">
+        <p class="font-serif text-5xl text-gold">04</p>
+        <h3 class="mt-3 font-semibold text-lg" data-en="Results and plan">Resultados y plan</h3>
+        <p class="mt-2 text-sm text-ivory/65 leading-relaxed" data-en="We present the findings and a 30-day plan your team can act on.">Presentamos los hallazgos y un plan de 30 días con el que tu equipo puede actuar.</p>
+      </div>
     </div>
+  </div>
 </section>
 
-<!-- ══════════════════════════════════════
-     BENEFITS — 3 PILLARS
-══════════════════════════════════════ -->
-<section class="py-28 relative" style="background:#0D1526">
-    <div class="max-w-7xl mx-auto px-6">
-        <div class="text-center mb-16 fade-in">
-            <p class="text-sm font-bold uppercase tracking-[0.2em] mb-4" style="color:#4F46E5" data-es="Los 3 Pilares" data-en="The 3 Pillars">Los 3 Pilares</p>
-            <h2 class="text-4xl md:text-5xl font-black text-white mb-4" data-es="Lo que OpsControl AI entrega" data-en="What OpsControl AI delivers">Lo que OpsControl AI entrega</h2>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-8">
-            <!-- Time -->
-            <div class="group fade-in">
-                <div class="glass-card p-8 h-full group-hover:border-accent/25" style="border-color:rgba(255,255,255,0.05)">
-                    <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-8 transition-colors" style="background:rgba(79,70,229,0.1);border:1px solid rgba(79,70,229,0.2)">
-                        <svg width="26" height="26" fill="none" stroke="#6366F1" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-                    </div>
-                    <h3 class="text-2xl font-black text-white mb-4" data-es="Tiempo" data-en="Time">Tiempo</h3>
-                    <p class="leading-relaxed mb-6 text-sm" style="color:rgba(248,250,252,0.45)"
-                        data-es="Recupera 40%+ de tu semana eliminando trabajo manual repetitivo. Tu equipo se enfoca en lo que genera valor real."
-                        data-en="Recover 40%+ of your week by eliminating repetitive manual work. Your team focuses on what generates real value.">
-                        Recupera 40%+ de tu semana eliminando trabajo manual repetitivo. Tu equipo se enfoca en lo que genera valor real.
-                    </p>
-                    <div class="glass rounded-xl p-4" style="border-color:rgba(255,255,255,0.05)">
-                        <div class="flex items-center gap-3">
-                            <div class="w-2 h-2 rounded-full" style="background:#4F46E5"></div>
-                            <span class="text-sm" style="color:rgba(248,250,252,0.6)" data-es="15–20 horas recuperadas por semana" data-en="15–20 hours recovered per week">15–20 horas recuperadas por semana</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Money -->
-            <div class="group fade-in" style="transition-delay:.1s">
-                <div class="glass-card p-8 h-full relative overflow-hidden" style="border-color:rgba(249,115,22,0.2);background:linear-gradient(135deg,rgba(249,115,22,0.05),rgba(17,24,39,0.55))">
-                    <div class="absolute top-0 right-0 w-32 h-32 rounded-full blur-3xl pointer-events-none" style="background:rgba(249,115,22,0.08)"></div>
-                    <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-8 transition-colors relative" style="background:rgba(249,115,22,0.1);border:1px solid rgba(249,115,22,0.2)">
-                        <svg width="26" height="26" fill="none" stroke="#F97316" stroke-width="1.8" viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
-                    </div>
-                    <h3 class="text-2xl font-black text-white mb-4 relative" data-es="Dinero" data-en="Money">Dinero</h3>
-                    <p class="leading-relaxed mb-6 text-sm relative" style="color:rgba(248,250,252,0.45)"
-                        data-es="Reduce costos operativos, elimina errores costosos y aumenta ingresos con seguimiento automatizado de oportunidades de venta."
-                        data-en="Reduce operational costs, eliminate costly errors, and increase revenue with automated sales opportunity tracking.">
-                        Reduce costos operativos, elimina errores costosos y aumenta ingresos con seguimiento automatizado de oportunidades de venta.
-                    </p>
-                    <div class="glass rounded-xl p-4 relative" style="border-color:rgba(249,115,22,0.1)">
-                        <div class="flex items-center gap-3">
-                            <div class="w-2 h-2 rounded-full" style="background:#F97316"></div>
-                            <span class="text-sm" style="color:rgba(248,250,252,0.6)" data-es="30–50% reducción en costos operativos" data-en="30–50% reduction in operational costs">30–50% reducción en costos operativos</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Scale -->
-            <div class="group fade-in" style="transition-delay:.2s">
-                <div class="glass-card p-8 h-full group-hover:border-emerald/25" style="border-color:rgba(255,255,255,0.05)">
-                    <div class="w-14 h-14 rounded-2xl flex items-center justify-center mb-8 transition-colors" style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.2)">
-                        <svg width="26" height="26" fill="none" stroke="#10B981" stroke-width="1.8" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-                    </div>
-                    <h3 class="text-2xl font-black text-white mb-4" data-es="Escala" data-en="Scale">Escala</h3>
-                    <p class="leading-relaxed mb-6 text-sm" style="color:rgba(248,250,252,0.45)"
-                        data-es="Crece sin contratar más personal. Los sistemas hacen el trabajo de 3x más empleados. Escala tus operaciones, no tu headcount."
-                        data-en="Grow without hiring more staff. Systems do the work of 3x more employees. Scale your operations, not your headcount.">
-                        Crece sin contratar más personal. Los sistemas hacen el trabajo de 3x más empleados. Escala tus operaciones, no tu headcount.
-                    </p>
-                    <div class="glass rounded-xl p-4" style="border-color:rgba(255,255,255,0.05)">
-                        <div class="flex items-center gap-3">
-                            <div class="w-2 h-2 rounded-full" style="background:#10B981"></div>
-                            <span class="text-sm" style="color:rgba(248,250,252,0.6)" data-es="3x capacidad con el mismo equipo" data-en="3x capacity with the same team">3x capacidad con el mismo equipo</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+<!-- Why -->
+<section class="border-t hairline bg-iron/40">
+  <div class="max-w-6xl mx-auto px-6 py-24">
+    <p class="chip inline-block text-gold border hairline mb-5" data-en="Why Bison Solutions">Por qué Bison Solutions</p>
+    <div class="mt-6 grid md:grid-cols-3 gap-6">
+      <div class="card rounded-xl p-7 fade"><h3 class="font-serif text-2xl text-gold" data-en="Enterprise engineering">Ingeniería empresarial</h3><p class="mt-2 text-sm text-ivory/65 leading-relaxed" data-en="The methods used in large environments, sized for your company.">Los métodos de los grandes ambientes, a la medida de tu empresa.</p></div>
+      <div class="card rounded-xl p-7 fade"><h3 class="font-serif text-2xl text-gold" data-en="Fixed scope">Alcance fijo</h3><p class="mt-2 text-sm text-ivory/65 leading-relaxed" data-en="You know what you will receive and what it costs before we start.">Sabes qué vas a recibir y cuánto cuesta antes de empezar.</p></div>
+      <div class="card rounded-xl p-7 fade"><h3 class="font-serif text-2xl text-gold" data-en="Measurable results">Resultados medibles</h3><p class="mt-2 text-sm text-ivory/65 leading-relaxed" data-en="Every finding comes with its estimated impact and how to confirm it. No generic promises.">Cada hallazgo trae su impacto estimado y cómo comprobarlo. Sin promesas genéricas.</p></div>
+      <div class="card rounded-xl p-7 fade"><h3 class="font-serif text-2xl text-gold" data-en="Transparent pricing">Precio transparente</h3><p class="mt-2 text-sm text-ivory/65 leading-relaxed" data-en="One price per project, quoted in writing. No surprise hours.">Un precio por proyecto, cotizado por escrito. Sin horas sorpresa.</p></div>
+      <div class="card rounded-xl p-7 fade"><h3 class="font-serif text-2xl text-gold" data-en="You keep control">Tú conservas el control</h3><p class="mt-2 text-sm text-ivory/65 leading-relaxed" data-en="Read-only access, no production changes without your team.">Acceso de solo lectura y ningún cambio en producción sin tu equipo.</p></div>
+      <div class="card rounded-xl p-7 fade"><h3 class="font-serif text-2xl text-gold" data-en="Client-facing experience">Experiencia de cara al cliente</h3><p class="mt-2 text-sm text-ivory/65 leading-relaxed" data-en="More than 8 years of client-facing technology consulting.">Más de 8 años de consultoría tecnológica de cara al cliente.</p></div>
     </div>
+  </div>
 </section>
 
-<!-- ══════════════════════════════════════
-     SOCIAL PROOF / TESTIMONIALS
-══════════════════════════════════════ -->
-<section class="py-28 relative overflow-hidden" style="background:linear-gradient(180deg,#050A14 0%,#0A0F1E 100%)">
-    <div class="max-w-7xl mx-auto px-6">
-        <div class="text-center mb-16 fade-in">
-            <p class="text-sm font-bold uppercase tracking-[0.2em] mb-4" style="color:#10B981" data-es="Resultados Reales" data-en="Real Results">Resultados Reales</p>
-            <h2 class="text-4xl md:text-5xl font-black text-white mb-4"
-                data-es="Empresas que transformaron sus operaciones"
-                data-en="Companies that transformed their operations">
-                Empresas que transformaron sus operaciones
-            </h2>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-6 mb-12">
-            <!-- T1 -->
-            <div class="testimonial-card p-8 fade-in">
-                <div class="flex gap-1 mb-6">
-                    <svg width="15" height="15" fill="#F97316" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    <svg width="15" height="15" fill="#F97316" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    <svg width="15" height="15" fill="#F97316" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    <svg width="15" height="15" fill="#F97316" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    <svg width="15" height="15" fill="#F97316" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                </div>
-                <blockquote class="text-sm leading-relaxed mb-8" style="color:rgba(248,250,252,0.75)"
-                    data-es="«Antes yo era quien resolvía todo. Ahora los procesos corren solos. Recuperé 20 horas a la semana y por primera vez en 5 años puedo enfocarme en crecer el negocio.»"
-                    data-en="«Before I was the one solving everything. Now processes run themselves. I recovered 20 hours a week and for the first time in 5 years I can focus on growing the business.»">
-                    «Antes yo era quien resolvía todo. Ahora los procesos corren solos. Recuperé 20 horas a la semana y por primera vez en 5 años puedo enfocarme en crecer el negocio.»
-                </blockquote>
-                <div class="flex items-center gap-3 pt-5 border-t" style="border-color:rgba(255,255,255,0.05)">
-                    <div class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm" style="background:linear-gradient(135deg,#4F46E5,#6366F1)">CR</div>
-                    <div>
-                        <p class="text-white font-semibold text-sm">Carlos R.</p>
-                        <p class="text-xs" style="color:rgba(248,250,252,0.35)" data-es="Director, Distribuidora Noreste · 80 empleados" data-en="Director, Distribuidora Noreste · 80 employees">Director, Distribuidora Noreste · 80 empleados</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- T2 -->
-            <div class="testimonial-card p-8 fade-in" style="transition-delay:.1s;border-color:rgba(249,115,22,0.12)">
-                <div class="flex gap-1 mb-6">
-                    <svg width="15" height="15" fill="#F97316" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    <svg width="15" height="15" fill="#F97316" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    <svg width="15" height="15" fill="#F97316" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    <svg width="15" height="15" fill="#F97316" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    <svg width="15" height="15" fill="#F97316" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                </div>
-                <blockquote class="text-sm leading-relaxed mb-8" style="color:rgba(248,250,252,0.75)"
-                    data-es="«Pasamos de perder el 25% de cotizaciones por falta de seguimiento a cerrar el 60%. La automatización de ventas cambió completamente nuestra tasa de conversión.»"
-                    data-en="«We went from losing 25% of quotes due to lack of follow-up to closing 60%. Sales automation completely changed our conversion rate.»">
-                    «Pasamos de perder el 25% de cotizaciones por falta de seguimiento a cerrar el 60%. La automatización de ventas cambió completamente nuestra tasa de conversión.»
-                </blockquote>
-                <div class="flex items-center gap-3 pt-5 border-t" style="border-color:rgba(255,255,255,0.05)">
-                    <div class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm" style="background:linear-gradient(135deg,#F97316,#FB923C)">ML</div>
-                    <div>
-                        <p class="text-white font-semibold text-sm">María L.</p>
-                        <p class="text-xs" style="color:rgba(248,250,252,0.35)" data-es="CEO, Servicios Logísticos ML · 35 empleados" data-en="CEO, Servicios Logísticos ML · 35 employees">CEO, Servicios Logísticos ML · 35 empleados</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- T3 -->
-            <div class="testimonial-card p-8 fade-in" style="transition-delay:.2s">
-                <div class="flex gap-1 mb-6">
-                    <svg width="15" height="15" fill="#F97316" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    <svg width="15" height="15" fill="#F97316" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    <svg width="15" height="15" fill="#F97316" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    <svg width="15" height="15" fill="#F97316" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                    <svg width="15" height="15" fill="#F97316" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-                </div>
-                <blockquote class="text-sm leading-relaxed mb-8" style="color:rgba(248,250,252,0.75)"
-                    data-es="«Teníamos 3 personas haciendo facturación manual. Ahora es automático. Esas 3 personas generan valor real. Fue la mejor inversión que hicimos el año pasado.»"
-                    data-en="«We had 3 people doing manual invoicing. Now it's automatic. Those 3 people now generate real value. It was the best investment we made last year.»">
-                    «Teníamos 3 personas haciendo facturación manual. Ahora es automático. Esas 3 personas generan valor real. Fue la mejor inversión que hicimos el año pasado.»
-                </blockquote>
-                <div class="flex items-center gap-3 pt-5 border-t" style="border-color:rgba(255,255,255,0.05)">
-                    <div class="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm" style="background:linear-gradient(135deg,#10B981,#059669)">RG</div>
-                    <div>
-                        <p class="text-white font-semibold text-sm">Roberto G.</p>
-                        <p class="text-xs" style="color:rgba(248,250,252,0.35)" data-es="Fundador, Constructora RG · 55 empleados" data-en="Founder, Constructora RG · 55 employees">Fundador, Constructora RG · 55 empleados</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Tool trust bar -->
-        <div class="glass rounded-2xl p-6 fade-in" style="border-color:rgba(255,255,255,0.05)">
-            <p class="text-center text-xs font-semibold uppercase tracking-widest mb-5" style="color:rgba(248,250,252,0.25)" data-es="Integración con herramientas líderes" data-en="Integration with leading tools">Integración con herramientas líderes</p>
-            <div class="flex flex-wrap justify-center items-center gap-8" style="opacity:.45">
-                <span class="font-bold text-white">Make.com</span>
-                <span class="font-bold text-white">Zapier</span>
-                <span class="font-bold text-white">HubSpot</span>
-                <span class="font-bold text-white">Notion</span>
-                <span class="font-bold text-white">Slack</span>
-                <span class="font-bold text-white">Monday.com</span>
-            </div>
-        </div>
+<!-- FAQ -->
+<section id="preguntas" class="border-t hairline">
+  <div class="max-w-3xl mx-auto px-6 py-24">
+    <p class="chip inline-block text-gold border hairline mb-5" data-en="Frequently asked questions">Preguntas frecuentes</p>
+    <div class="mt-6 divide-y divide-gold/15 border-y hairline">
+      <details class="py-5">
+        <summary class="flex justify-between items-center gap-6 font-medium"><span data-en="Do you need access to my cloud?">¿Necesitan acceso a mi nube?</span><span class="plus text-gold text-2xl">+</span></summary>
+        <p class="mt-3 text-sm text-ivory/70 leading-relaxed" data-en="We prefer authorized exports and guided reviews. If direct access is needed, it is temporary, read-only and at the smallest scope possible. We never ask for passwords.">Preferimos exportaciones autorizadas y revisiones guiadas. Si hace falta acceso directo, es temporal, de solo lectura y al menor alcance posible. Nunca pedimos contraseñas.</p>
+      </details>
+      <details class="py-5">
+        <summary class="flex justify-between items-center gap-6 font-medium"><span data-en="Do you make changes in production?">¿Hacen cambios en producción?</span><span class="plus text-gold text-2xl">+</span></summary>
+        <p class="mt-3 text-sm text-ivory/70 leading-relaxed" data-en="Not in the diagnostics. We deliver the plan and your team decides what to apply. Implementation work is quoted separately.">No en los diagnósticos. Entregamos el plan y tu equipo decide qué aplicar. El trabajo de implementación se cotiza por separado.</p>
+      </details>
+      <details class="py-5">
+        <summary class="flex justify-between items-center gap-6 font-medium"><span data-en="Do you guarantee savings?">¿Garantizan ahorros?</span><span class="plus text-gold text-2xl">+</span></summary>
+        <p class="mt-3 text-sm text-ivory/70 leading-relaxed" data-en="We give an estimated saving for each finding and explain what it depends on. Savings are estimates, not guarantees.">Damos un ahorro estimado por cada hallazgo y explicamos de qué depende. Los ahorros son estimaciones, no garantías.</p>
+      </details>
+      <details class="py-5">
+        <summary class="flex justify-between items-center gap-6 font-medium"><span data-en="Do you work with AWS or Google Cloud?">¿Trabajan con AWS o Google Cloud?</span><span class="plus text-gold text-2xl">+</span></summary>
+        <p class="mt-3 text-sm text-ivory/70 leading-relaxed" data-en="We start with Azure. For AWS, Google Cloud or hybrid environments, write to us and we'll review your case.">Empezamos por Azure. Para AWS, Google Cloud o ambientes híbridos, escríbenos y revisamos tu caso.</p>
+      </details>
+      <details class="py-5">
+        <summary class="flex justify-between items-center gap-6 font-medium"><span data-en="What support hours do you offer?">¿Qué horario de atención tienen?</span><span class="plus text-gold text-2xl">+</span></summary>
+        <p class="mt-3 text-sm text-ivory/70 leading-relaxed" data-en="We reply on the next business day and schedule calls in agreed time windows. We don't offer 24/7 support or incident response.">Respondemos el siguiente día hábil y agendamos llamadas en horarios acordados. No ofrecemos soporte 24/7 ni respuesta a incidentes.</p>
+      </details>
+      <details class="py-5">
+        <summary class="flex justify-between items-center gap-6 font-medium"><span data-en="How much does it cost?">¿Cuánto cuesta?</span><span class="plus text-gold text-2xl">+</span></summary>
+        <p class="mt-3 text-sm text-ivory/70 leading-relaxed" data-en="Each project has a fixed price, quoted in writing after the scoping call, based on the size of your environment.">Cada proyecto tiene un precio fijo, cotizado por escrito después de la llamada de alcance, según el tamaño de tu ambiente.</p>
+      </details>
     </div>
+  </div>
 </section>
 
-<!-- ══════════════════════════════════════
-     PROCESS — HOW IT WORKS
-══════════════════════════════════════ -->
-<section class="py-28 relative" style="background:#0D1526">
-    <div class="max-w-7xl mx-auto px-6">
-        <div class="text-center mb-16 fade-in">
-            <p class="text-sm font-bold uppercase tracking-[0.2em] mb-4" style="color:#4F46E5" data-es="El Proceso" data-en="The Process">El Proceso</p>
-            <h2 class="text-4xl md:text-5xl font-black text-white mb-4"
-                data-es="De reunión inicial a empresa sistematizada"
-                data-en="From first meeting to systematized company">
-                De reunión inicial a empresa sistematizada
-            </h2>
-            <p class="text-lg max-w-xl mx-auto" style="color:rgba(248,250,252,0.45)"
-                data-es="Un proceso probado en 4 pasos. Sin tecnicismos, sin complicaciones."
-                data-en="A proven 4-step process. No jargon, no complications.">
-                Un proceso probado en 4 pasos. Sin tecnicismos, sin complicaciones.
-            </p>
-        </div>
-
-        <div class="grid md:grid-cols-4 gap-6">
-            <div class="fade-in">
-                <div class="glass rounded-2xl p-6 h-full border transition-all hover:border-accent/25 group" style="border-color:rgba(255,255,255,0.05)">
-                    <span class="text-5xl font-black block mb-6 transition-colors" style="color:rgba(79,70,229,0.2)">01</span>
-                    <h3 class="text-lg font-bold text-white mb-3" data-es="Diagnóstico" data-en="Diagnostic">Diagnóstico</h3>
-                    <p class="text-sm leading-relaxed" style="color:rgba(248,250,252,0.45)"
-                        data-es="Reunión de 60 min donde mapeamos tu operación, identificamos pérdidas y priorizamos automatizaciones de mayor impacto."
-                        data-en="60-min meeting where we map your operation, identify losses, and prioritize highest-impact automations.">
-                        Reunión de 60 min donde mapeamos tu operación, identificamos pérdidas y priorizamos automatizaciones de mayor impacto.
-                    </p>
-                    <p class="text-xs font-semibold mt-6" style="color:rgba(79,70,229,0.6)" data-es="→ Semana 1" data-en="→ Week 1">→ Semana 1</p>
-                </div>
-            </div>
-            <div class="fade-in" style="transition-delay:.1s">
-                <div class="glass rounded-2xl p-6 h-full border transition-all hover:border-accent/25 group" style="border-color:rgba(255,255,255,0.05)">
-                    <span class="text-5xl font-black block mb-6" style="color:rgba(79,70,229,0.2)">02</span>
-                    <h3 class="text-lg font-bold text-white mb-3" data-es="Diseño del Sistema" data-en="System Design">Diseño del Sistema</h3>
-                    <p class="text-sm leading-relaxed" style="color:rgba(248,250,252,0.45)"
-                        data-es="Diseñamos flujos de trabajo y automatizaciones a medida. Te presentamos el blueprint completo antes de construir."
-                        data-en="We design custom workflows and automations. We present the complete blueprint before building.">
-                        Diseñamos flujos de trabajo y automatizaciones a medida. Te presentamos el blueprint completo antes de construir.
-                    </p>
-                    <p class="text-xs font-semibold mt-6" style="color:rgba(79,70,229,0.6)" data-es="→ Semanas 2–3" data-en="→ Weeks 2–3">→ Semanas 2–3</p>
-                </div>
-            </div>
-            <div class="fade-in" style="transition-delay:.2s">
-                <div class="glass rounded-2xl p-6 h-full border transition-all hover:border-orange/25 group" style="border-color:rgba(255,255,255,0.05)">
-                    <span class="text-5xl font-black block mb-6" style="color:rgba(249,115,22,0.2)">03</span>
-                    <h3 class="text-lg font-bold text-white mb-3" data-es="Implementación" data-en="Implementation">Implementación</h3>
-                    <p class="text-sm leading-relaxed" style="color:rgba(248,250,252,0.45)"
-                        data-es="Construimos, probamos e implementamos los sistemas. Capacitamos a tu equipo con guías en video y soporte en vivo."
-                        data-en="We build, test, and implement the systems. We train your team with video guides and live support.">
-                        Construimos, probamos e implementamos los sistemas. Capacitamos a tu equipo con guías en video y soporte en vivo.
-                    </p>
-                    <p class="text-xs font-semibold mt-6" style="color:rgba(249,115,22,0.6)" data-es="→ Semanas 4–6" data-en="→ Weeks 4–6">→ Semanas 4–6</p>
-                </div>
-            </div>
-            <div class="fade-in" style="transition-delay:.3s">
-                <div class="glass rounded-2xl p-6 h-full border transition-all hover:border-emerald/30 group" style="border-color:rgba(16,185,129,0.1);background:linear-gradient(135deg,rgba(16,185,129,0.04),rgba(17,24,39,0.55))">
-                    <span class="text-5xl font-black block mb-6" style="color:rgba(16,185,129,0.25)">04</span>
-                    <h3 class="text-lg font-bold text-white mb-3" data-es="Crecimiento Continuo" data-en="Continuous Growth">Crecimiento Continuo</h3>
-                    <p class="text-sm leading-relaxed" style="color:rgba(248,250,252,0.45)"
-                        data-es="Optimizamos mensualmente basándonos en datos. Tu sistema mejora con el tiempo, no se queda estático."
-                        data-en="We optimize monthly based on data. Your system improves over time, it doesn't stay static.">
-                        Optimizamos mensualmente basándonos en datos. Tu sistema mejora con el tiempo, no se queda estático.
-                    </p>
-                    <p class="text-xs font-semibold mt-6" style="color:rgba(16,185,129,0.6)" data-es="→ Mes 2 en adelante" data-en="→ Month 2 onwards">→ Mes 2 en adelante</p>
-                </div>
-            </div>
-        </div>
+<!-- Contact -->
+<section id="contacto" class="border-t hairline grain">
+  <div class="max-w-4xl mx-auto px-6 py-24 text-center">
+    <h2 class="font-serif text-4xl md:text-6xl font-semibold" data-en="Start with a diagnostic.">Empieza con un diagnóstico.</h2>
+    <p class="mt-5 text-ivory/70 text-lg" data-en="Tell us about your environment. We reply on the next business day.">Cuéntanos de tu ambiente. Respondemos el siguiente día hábil.</p>
+    <div class="mt-10 flex flex-wrap justify-center gap-4">
+      <a data-link="email" data-subject="Diagnóstico Bison Solutions" href="#" class="bg-gold text-green-deep font-semibold px-7 py-3.5 rounded-md hover:bg-gold-soft transition" data-en="Request a diagnostic">Solicita un diagnóstico</a>
+      <a data-link="group" href="#" class="border hairline px-7 py-3.5 rounded-md hover:border-gold/60" data-en="About Bison Group">Conoce Bison Group</a>
     </div>
+  </div>
 </section>
 
-<!-- ══════════════════════════════════════
-     VIDEO
-══════════════════════════════════════ -->
-<section class="py-24 relative overflow-hidden grid-bg" style="background:linear-gradient(180deg,#050A14,#0D1526)">
-    <div class="max-w-4xl mx-auto px-6 relative z-10">
-        <div class="text-center mb-12 fade-in">
-            <h2 class="text-4xl md:text-5xl font-black text-white mb-4"
-                data-es="Mira la Transformación en Acción"
-                data-en="Watch the Transformation in Action">
-                Mira la Transformación en Acción
-            </h2>
-            <p style="color:rgba(248,250,252,0.45)" data-es="Cómo eliminamos los puntos ciegos que drenan tus utilidades." data-en="How we eliminate the blindspots draining your profits.">Cómo eliminamos los puntos ciegos que drenan tus utilidades.</p>
-        </div>
-        <div class="fade-in relative">
-            <div class="absolute -inset-2 rounded-3xl blur-xl pointer-events-none" style="background:linear-gradient(135deg,rgba(79,70,229,0.15),rgba(249,115,22,0.08))"></div>
-            <div class="relative rounded-2xl overflow-hidden" style="border:1px solid rgba(255,255,255,0.08)">
-                <video class="w-full" controls preload="metadata" playsinline poster="assets/dia-evolve.png">
-                    <source src="assets/fiscal-blindspots.mp4" type="video/mp4" />
-                </video>
-            </div>
-        </div>
-    </div>
-</section>
+</main>
 
-<!-- ══════════════════════════════════════
-     FINAL CTA
-══════════════════════════════════════ -->
-<section class="py-32 relative overflow-hidden grid-bg" style="background:#050A14">
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] rounded-full blur-[120px] pointer-events-none" style="background:rgba(79,70,229,0.13)"></div>
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[200px] rounded-full blur-[80px] pointer-events-none" style="background:rgba(249,115,22,0.07)"></div>
-
-    <div class="max-w-4xl mx-auto px-6 text-center relative z-10 fade-in">
-        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm font-medium mb-10" style="border-color:rgba(16,185,129,0.2);color:#10B981">
-            <span class="relative flex h-2 w-2">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style="background:#10B981"></span>
-                <span class="relative inline-flex rounded-full h-2 w-2" style="background:#10B981"></span>
-            </span>
-            <span data-es="Agenda disponible esta semana" data-en="Schedule available this week">Agenda disponible esta semana</span>
-        </div>
-
-        <h2 class="text-5xl md:text-7xl font-black text-white leading-[1.0] mb-6">
-            <span data-es="Deja de ser el" data-en="Stop being the">Deja de ser el</span><br/>
-            <span class="text-gradient" data-es="cuello de botella." data-en="bottleneck.">cuello de botella.</span>
-        </h2>
-
-        <p class="text-xl max-w-2xl mx-auto mb-12 leading-relaxed" style="color:rgba(248,250,252,0.55)"
-            data-es="Una llamada de 30 minutos es suficiente para ver si podemos ayudarte. Sin compromiso, sin venta agresiva. Solo una conversación honesta sobre tu operación."
-            data-en="A 30-minute call is enough to see if we can help you. No commitment, no hard sell. Just an honest conversation about your operation.">
-            Una llamada de 30 minutos es suficiente para ver si podemos ayudarte. Sin compromiso, sin venta agresiva. Solo una conversación honesta sobre tu operación.
-        </p>
-
-        <div class="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-            <a href="quote.html"
-                class="btn-primary text-white px-10 py-5 rounded-2xl font-black text-xl inline-flex items-center justify-center gap-3"
-                data-es="Agendar Llamada Gratuita Ahora" data-en="Book Free Call Now">
-                <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.8 11.7 19.79 19.79 0 011.72 3.08 2 2 0 013.71 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.91 8.74a16 16 0 006.29 6.29l1.81-1.05a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
-                Agendar Llamada Gratuita Ahora
-            </a>
-        </div>
-
-        <!-- Reassurance pills -->
-        <div class="flex flex-wrap justify-center gap-6 text-sm" style="color:rgba(248,250,252,0.35)">
-            <span class="flex items-center gap-2">
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
-                <span data-es="Sin contrato de larga duración" data-en="No long-term contract">Sin contrato de larga duración</span>
-            </span>
-            <span class="flex items-center gap-2">
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
-                <span data-es="Sin pago adelantado" data-en="No upfront payment">Sin pago adelantado</span>
-            </span>
-            <span class="flex items-center gap-2">
-                <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
-                <span data-es="Resultados garantizados en 90 días" data-en="Results guaranteed in 90 days">Resultados garantizados en 90 días</span>
-            </span>
-        </div>
-    </div>
-</section>
-
-<!-- ══════════════════════════════════════
-     FOOTER
-══════════════════════════════════════ -->
-<footer class="py-16 relative border-t" style="background:#030710;border-color:rgba(255,255,255,0.04)">
-    <div class="max-w-7xl mx-auto px-6">
-        <div class="grid lg:grid-cols-4 gap-12 mb-12">
-            <!-- Brand -->
-            <div class="lg:col-span-2">
-                <a href="index.html" class="flex items-center gap-3 mb-6">
-                    <div class="w-9 h-9 rounded-xl flex items-center justify-center" style="background:linear-gradient(135deg,#4F46E5,#6366F1)">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-                    </div>
-                    <span class="text-white font-bold text-lg">OpsControl <span class="text-gradient-blue">AI</span></span>
-                </a>
-                <p class="text-sm max-w-sm mb-8 leading-relaxed" style="color:rgba(248,250,252,0.35)"
-                    data-es="Construimos el sistema operativo de tu empresa. Automatización, IA y procesos que escalan sin ti."
-                    data-en="We build your company's operating system. Automation, AI, and processes that scale without you.">
-                    Construimos el sistema operativo de tu empresa. Automatización, IA y procesos que escalan sin ti.
-                </p>
-                <div class="flex gap-3">
-                    <a class="w-9 h-9 rounded-lg flex items-center justify-center transition-all" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08)"
-                        href="https://linkedin.com/company/opscontrol-ai" target="_blank" rel="noopener"
-                        onmouseenter="this.style.background='rgba(79,70,229,0.2)'" onmouseleave="this.style.background='rgba(255,255,255,0.04)'">
-                        <svg width="15" height="15" fill="rgba(248,250,252,0.5)" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
-                    </a>
-                    <a class="w-9 h-9 rounded-lg flex items-center justify-center transition-all" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08)"
-                        href="https://x.com/opscontrol_ai" target="_blank" rel="noopener"
-                        onmouseenter="this.style.background='rgba(79,70,229,0.2)'" onmouseleave="this.style.background='rgba(255,255,255,0.04)'">
-                        <svg width="13" height="13" fill="rgba(248,250,252,0.5)" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-                    </a>
-                    <a class="w-9 h-9 rounded-lg flex items-center justify-center transition-all" style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08)"
-                        href="mailto:saul.hernandezv11@gmail.com"
-                        onmouseenter="this.style.background='rgba(79,70,229,0.2)'" onmouseleave="this.style.background='rgba(255,255,255,0.04)'">
-                        <svg width="15" height="15" fill="none" stroke="rgba(248,250,252,0.5)" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                    </a>
-                </div>
-            </div>
-
-            <div>
-                <h4 class="font-bold mb-5 text-xs uppercase tracking-wider" style="color:rgba(248,250,252,0.6)" data-es="Compañía" data-en="Company">Compañía</h4>
-                <ul class="space-y-3 text-sm" style="color:rgba(248,250,252,0.35)">
-                    <li><a class="hover:text-white transition-colors" href="solutions.html" data-es="Soluciones B2B" data-en="B2B Solutions">Soluciones B2B</a></li>
-                    <li><a class="hover:text-white transition-colors" href="quote.html" data-es="Diagnóstico Gratuito" data-en="Free Diagnostic">Diagnóstico Gratuito</a></li>
-                    <li><a class="hover:text-white transition-colors" href="payments.html" data-es="Precios" data-en="Pricing">Precios</a></li>
-                    <li><a class="hover:text-white transition-colors" href="mailto:saul.hernandezv11@gmail.com" data-es="Contáctanos" data-en="Contact Us">Contáctanos</a></li>
-                </ul>
-            </div>
-
-            <div>
-                <h4 class="font-bold mb-5 text-xs uppercase tracking-wider" style="color:rgba(248,250,252,0.6)" data-es="Legal" data-en="Legal">Legal</h4>
-                <ul class="space-y-3 text-sm" style="color:rgba(248,250,252,0.35)">
-                    <li><a class="hover:text-white transition-colors" href="#" data-es="Privacidad" data-en="Privacy">Privacidad</a></li>
-                    <li><a class="hover:text-white transition-colors" href="#" data-es="Términos" data-en="Terms">Términos</a></li>
-                    <li><span data-es="Ciudad de México, MX" data-en="Mexico City, MX">Ciudad de México, MX</span></li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="flex flex-col md:flex-row justify-between items-center gap-4 pt-8 border-t text-sm" style="border-color:rgba(255,255,255,0.04);color:rgba(248,250,252,0.25)">
-            <p data-es="© 2025 OpsControl AI. Todos los derechos reservados." data-en="© 2025 OpsControl AI. All rights reserved.">© 2025 OpsControl AI. Todos los derechos reservados.</p>
-            <div class="flex gap-6">
-                <a class="hover:text-white transition-colors" href="#" data-es="Privacidad" data-en="Privacy">Privacidad</a>
-                <a class="hover:text-white transition-colors" href="#" data-es="Términos" data-en="Terms">Términos</a>
-            </div>
-        </div>
-    </div>
+<footer class="border-t hairline">
+  <div class="max-w-6xl mx-auto px-6 py-10 flex flex-col md:flex-row gap-4 items-center justify-between text-sm text-steel">
+    <p>© 2026 Bison Solutions · <a data-link="group" href="#" class="hover:text-gold">Bison Group</a>. <span data-en="All rights reserved.">Todos los derechos reservados.</span></p>
+    <p class="tracking-[0.2em] text-xs">STRENGTH AT THE CORE</p>
+  </div>
 </footer>
 
-<!-- WhatsApp float -->
-<a class="fixed bottom-8 right-8 z-50 w-14 h-14 rounded-2xl flex items-center justify-center transition-all hover:scale-110 active:scale-95"
-    style="background:#25D366;box-shadow:0 8px 32px rgba(37,211,102,0.35)"
-    href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
-    <svg class="w-7 h-7" fill="white" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.588-5.946 0-6.556 5.332-11.891 11.893-11.891 3.181 0 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.481 8.403 0 6.556-5.332 11.893-11.893 11.893-2.007 0-3.967-.505-5.717-1.46L0 .057zm12.035-2.013c1.767 0 3.487-.473 4.991-1.369l.358-.211 3.708.972-.989-3.614.232-.369c.983-1.564 1.503-3.374 1.503-5.241 0-5.419-4.408-9.828-9.83-9.828-2.628 0-5.1 1.022-6.958 2.883-1.858 1.861-2.88 4.331-2.88 6.945 0 5.421 4.41 9.83 9.834 9.83zm5.385-7.361c-.295-.147-1.743-.86-2.012-.958-.269-.099-.465-.148-.659.148-.195.295-.755.958-.925 1.154-.171.196-.341.219-.636.072-.295-.148-1.246-.459-2.373-1.464-.877-.782-1.469-1.75-1.641-2.046-.171-.295-.018-.454.13-.601.133-.133.295-.345.443-.517.148-.171.197-.295.295-.492.099-.197.049-.369-.025-.517-.073-.147-.659-1.588-.903-2.173-.238-.574-.479-.496-.659-.505-.171-.008-.366-.01-.561-.01s-.512.074-.781.369c-.269.295-1.025 1.002-1.025 2.441 0 1.439 1.05 2.828 1.196 3.025.147.197 2.067 3.156 5.007 4.428.699.303 1.246.484 1.672.62.703.223 1.343.191 1.849.115.564-.084 1.743-.713 1.989-1.402.246-.689.246-1.279.172-1.402-.074-.123-.269-.196-.563-.344z"/></svg>
-</a>
-
-<!-- ══════════════════════════════════════
-     SCRIPTS
-══════════════════════════════════════ -->
-<script>
-// ── Header scroll glass effect ────────────────────────
-const header = document.getElementById('main-header');
-function updateHeader() {
-    if (window.scrollY > 20) header.classList.add('header-glass');
-    else header.classList.remove('header-glass');
-}
-window.addEventListener('scroll', updateHeader, { passive: true });
-updateHeader();
-
-// ── Scroll fade-in (IntersectionObserver) ────────────
-const fadeObserver = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-document.querySelectorAll('.fade-in').forEach(el => fadeObserver.observe(el));
-
-// ── Animated counters ─────────────────────────────────
-function animateCounter(el) {
-    const target = parseInt(el.dataset.target);
-    const suffix = el.dataset.suffix || '';
-    const t0 = performance.now();
-    const dur = 1600;
-    (function tick(now) {
-        const p = Math.min((now - t0) / dur, 1);
-        const eased = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.round(target * eased) + suffix;
-        if (p < 1) requestAnimationFrame(tick);
-    })(performance.now());
-}
-const ctrObserver = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-        if (e.isIntersecting && !e.target.dataset.counted) {
-            e.target.dataset.counted = '1';
-            animateCounter(e.target);
-        }
-    });
-}, { threshold: 0.5 });
-document.querySelectorAll('.counter').forEach(el => ctrObserver.observe(el));
-
-// ── ROI Calculator ────────────────────────────────────
-function fmt(n) { return '$' + Math.round(n).toLocaleString('es-MX'); }
-
-function animVal(id, target) {
-    const el = document.getElementById(id);
-    const from = parseFloat((el.textContent || '0').replace(/[^0-9]/g, '')) || 0;
-    const t0 = performance.now();
-    const dur = 350;
-    (function tick(now) {
-        const p = Math.min((now - t0) / dur, 1);
-        const eased = 1 - Math.pow(1 - p, 2);
-        el.textContent = fmt(from + (target - from) * eased);
-        if (p < 1) requestAnimationFrame(tick);
-    })(performance.now());
-}
-
-function calcROI() {
-    const emp  = +document.getElementById('emp-slider').value;
-    const cost = +document.getElementById('cost-slider').value;
-    const hrs  = +document.getElementById('hrs-slider').value;
-
-    document.getElementById('emp-val').textContent  = emp;
-    document.getElementById('cost-val').textContent = '$' + cost;
-    document.getElementById('hrs-val').textContent  = hrs + ' hrs';
-
-    const weekly  = emp * hrs * 0.65 * cost;
-    const monthly = weekly * 4.33;
-    const annual  = monthly * 12;
-
-    animVal('roi-weekly',  weekly);
-    animVal('roi-monthly', monthly);
-    animVal('roi-annual',  annual);
-}
-
-document.addEventListener('DOMContentLoaded', calcROI);
-</script>
-
-<script defer src="/_vercel/insights/script.js"></script>
+<script src="site.js"></script>
 </body>
 </html>
