@@ -7,165 +7,238 @@
 <meta name="description" content="Bison Group es un grupo de empresas de tecnología: nube, seguridad, automatización e inteligencia artificial para empresas que necesitan una base sólida." />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="theme.js"></script>
 <link rel="stylesheet" href="bison.css" />
 </head>
 <body class="font-sans antialiased">
+<div id="progress"></div>
 
-<header class="sticky top-0 z-50 backdrop-blur-md bg-green-deep/80 border-b hairline">
-  <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-    <a href="#top" class="flex items-center gap-3">
-      <span class="w-9 h-9 rounded-md border border-gold/60 flex items-center justify-center font-serif text-xl text-gold">B</span>
-      <span class="tracking-[0.25em] text-sm font-semibold">BISON GROUP</span>
+<header class="site-header fixed top-0 inset-x-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-3" aria-label="Bison Group">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path class="ring" d="M20 2 L36 11 V29 L20 38 L4 29 V11 Z"/><path class="ring-in" d="M20 6 L32.5 13 V27 L20 34 L7.5 27 V13 Z"/><text x="20" y="26.5" text-anchor="middle" font-size="16">B</text></svg>
+      <span class="leading-none">
+        <span class="block font-display text-[15px] font-semibold tracking-[0.28em]">BISON</span>
+        <span class="block text-[10px] tracking-[0.42em] text-gold mt-1">GROUP</span>
+      </span>
     </a>
-    <nav class="hidden md:flex items-center gap-8 text-sm text-ivory/70">
-      <a href="#unidades" class="hover:text-gold" data-en="Companies">Unidades</a>
-      <a href="#enfoque" class="hover:text-gold" data-en="Approach">Enfoque</a>
-      <a href="#valores" class="hover:text-gold" data-en="Values">Valores</a>
-      <a href="#contacto" class="hover:text-gold" data-en="Contact">Contacto</a>
+    <nav class="hidden md:flex items-center gap-9 text-sm text-ivory/75">
+      <a href="#unidades" class="hover:text-gold transition" data-en="Companies">Unidades</a>
+      <a href="#enfoque" class="hover:text-gold transition" data-en="Approach">Enfoque</a>
+      <a href="#valores" class="hover:text-gold transition" data-en="Values">Valores</a>
+      <a href="#contacto" class="hover:text-gold transition" data-en="Contact">Contacto</a>
     </nav>
-    <button id="lang-toggle" class="text-xs tracking-widest border hairline rounded px-3 py-1.5 text-ivory/80 hover:text-gold">EN</button>
+    <div class="flex items-center gap-3">
+      <button id="lang-toggle" class="text-xs tracking-widest btn-line px-3 py-1.5 text-ivory/85">EN</button>
+      <a data-link="solutions" href="#" class="hidden sm:inline-block btn-gold text-sm px-4 py-2" data-en="Bison Solutions">Bison Solutions</a>
+    </div>
   </div>
 </header>
 
 <main id="top">
 
-<section class="grain relative overflow-hidden">
-  <div class="max-w-6xl mx-auto px-6 pt-24 pb-28 md:pt-36 md:pb-40">
-    <p class="chip inline-block border hairline text-gold mb-8">Bison Group</p>
-    <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl leading-[1.02] font-semibold">
-      Strength<br /><span class="text-gold italic">at the Core.</span>
+<!-- Hero -->
+<section class="hero min-h-[100svh] flex items-end">
+  <div class="hero-media photo" data-img="herd"></div>
+  <div class="hero-shade"></div>
+  <div class="glow gold w-[420px] h-[420px] -top-24 right-[-120px]"></div>
+  <div class="max-w-7xl mx-auto px-6 w-full pt-40 pb-20 md:pb-28">
+    <p class="chip live inline-block border hairline text-gold mb-8 reveal" data-en="A group of technology companies">Un grupo de empresas de tecnología</p>
+    <h1 class="reveal font-serif font-semibold leading-[0.98] text-6xl md:text-8xl lg:text-[9rem]">
+      Strength<br /><span class="italic text-gradient">at the Core.</span>
     </h1>
-    <p class="mt-8 max-w-2xl text-lg md:text-xl text-ivory/75 leading-relaxed" data-en="A group of technology companies that builds and runs the digital foundation other businesses depend on: cloud, security, automation and artificial intelligence.">Un grupo de empresas de tecnología que construye y opera la base digital de la que dependen otras empresas: nube, seguridad, automatización e inteligencia artificial.</p>
-    <div class="mt-10 flex flex-wrap gap-4">
-      <a data-link="solutions" href="#" class="bg-gold text-green-deep font-semibold px-6 py-3 rounded-md hover:bg-gold-soft transition" data-en="Visit Bison Solutions">Conoce Bison Solutions</a>
-      <a href="#unidades" class="border hairline px-6 py-3 rounded-md text-ivory/85 hover:border-gold/60" data-en="See the group">Ver el grupo</a>
+    <div class="mt-10 grid lg:grid-cols-2 gap-10 items-end">
+      <p class="reveal text-lg md:text-2xl text-ivory/80 leading-relaxed max-w-xl" style="--d:.15s">
+        <span data-en="We build and run the digital foundation companies depend on:">Construimos y operamos la base digital de la que dependen las empresas:</span>
+        <span class="rotator text-gold font-semibold whitespace-nowrap" data-words="nube.|seguridad.|automatización.|inteligencia artificial." data-words-en="cloud.|security.|automation.|artificial intelligence."></span>
+      </p>
+      <div class="reveal flex flex-wrap gap-4 lg:justify-end" style="--d:.3s">
+        <a data-link="solutions" href="#" class="btn-gold px-7 py-3.5" data-en="Visit Bison Solutions">Conoce Bison Solutions</a>
+        <a href="#unidades" class="btn-line px-7 py-3.5 text-ivory/90" data-en="See the group">Ver el grupo</a>
+      </div>
+    </div>
+    <div class="mt-16 hidden md:flex items-center gap-4 text-xs tracking-[0.3em] text-ivory/50">
+      <span class="scroll-cue"></span><span data-en="SCROLL">DESLIZA</span>
     </div>
   </div>
 </section>
 
-<section id="unidades" class="border-t hairline">
-  <div class="max-w-6xl mx-auto px-6 py-24">
-    <p class="chip inline-block text-gold border hairline mb-5" data-en="Group companies">Unidades del grupo</p>
-    <h2 class="font-serif text-4xl md:text-5xl font-semibold max-w-3xl" data-en="One group, one foundation, several companies.">Un grupo, una misma base, varias empresas.</h2>
-    <p class="mt-5 max-w-2xl text-ivory/70 leading-relaxed" data-en="Each company takes on one layer of the work. We start with services, and grow into platforms and new ventures as clients confirm what is worth building.">Cada empresa se encarga de una capa del trabajo. Empezamos con servicios y crecemos hacia plataformas y nuevos negocios a medida que los clientes confirman qué vale la pena construir.</p>
+<!-- Technology strip -->
+<section class="border-y hairline bg-iron/40 py-8">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row md:items-center gap-6">
+    <p class="text-[11px] tracking-[0.3em] uppercase text-steel md:w-56 flex-none" data-en="Technologies we work with">Tecnologías con las que trabajamos</p>
+    <div class="marquee flex-1">
+      <div class="marquee-track">
+        <span class="tech"><span class="tech-badge">Az</span>Microsoft Azure</span>
+        <span class="tech"><span class="tech-icon" style="--icon:url(icons/googlecloud.svg)"></span>Google Cloud</span>
+        <span class="tech"><span class="tech-badge">AWS</span>Amazon Web Services</span>
+        <span class="tech"><span class="tech-icon" style="--icon:url(icons/terraform.svg)"></span>Terraform</span>
+        <span class="tech"><span class="tech-badge">Arc</span>Azure Arc</span>
+        <span class="tech"><span class="tech-icon" style="--icon:url(icons/vmware.svg)"></span>VMware</span>
+        <span class="tech"><span class="tech-badge">IaC</span>Bicep</span>
+        <span class="tech"><span class="tech-badge">KQL</span>Log Analytics</span>
+        <span class="tech"><span class="tech-badge">PAM</span>CyberArk</span>
+        <span class="tech"><span class="tech-icon" style="--icon:url(icons/linux.svg)"></span>Linux</span>
+        <span class="tech"><span class="tech-badge">CI/CD</span>Azure DevOps</span>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <div class="mt-14 grid md:grid-cols-2 gap-6">
-      <article class="card rounded-xl p-8 md:col-span-2 fade">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <h3 class="font-serif text-3xl font-semibold">Bison Solutions</h3>
-          <span class="chip bg-gold/15 text-gold border border-gold/40" data-en="Operating">Activa</span>
+<!-- Units -->
+<section id="unidades" class="relative overflow-hidden">
+  <div class="absolute inset-0 grid-lines opacity-60"></div>
+  <div class="outline-word absolute -right-10 top-10 text-[16vw] hidden lg:block" data-parallax="0.12">BISON</div>
+  <div class="relative max-w-7xl mx-auto px-6 py-28">
+    <div class="max-w-3xl">
+      <p class="chip inline-block text-gold border hairline mb-5 reveal" data-en="Group companies">Unidades del grupo</p>
+      <h2 class="reveal font-serif text-5xl md:text-6xl font-semibold leading-tight" data-en="One group, one foundation, several companies.">Un grupo, una misma base, varias empresas.</h2>
+      <p class="reveal mt-6 text-lg text-ivory/70 leading-relaxed" data-en="Each company takes on one layer of the work. We start with services, and grow into platforms and new ventures as clients confirm what is worth building.">Cada empresa se encarga de una capa del trabajo. Empezamos con servicios y crecemos hacia plataformas y nuevos negocios a medida que los clientes confirman qué vale la pena construir.</p>
+    </div>
+
+    <!-- Featured: Bison Solutions -->
+    <article class="card card-photo rounded-2xl mt-16 grid lg:grid-cols-5 overflow-hidden reveal">
+      <div class="lg:col-span-2 min-h-[260px] relative overflow-hidden">
+        <div class="photo absolute inset-0" data-img="switch"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-transparent to-green-deep/80 hidden lg:block"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-green-deep/90 to-transparent lg:hidden"></div>
+      </div>
+      <div class="lg:col-span-3 p-8 md:p-12">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="chip live bg-gold/15 text-gold border border-gold/40" data-en="Operating">Activa</span>
+          <span class="text-xs tracking-[0.25em] text-steel" data-en="CLOUD · FINOPS · SECURITY">NUBE · FINOPS · SEGURIDAD</span>
         </div>
-        <p class="mt-4 text-ivory/75 leading-relaxed max-w-3xl" data-en="Cloud engineering and consulting with fixed scope: Azure cost optimization, security and governance, monitoring, architecture and process automation.">Ingeniería y consultoría cloud con alcance fijo: optimización de costos de Azure, seguridad y gobernanza, monitoreo, arquitectura y automatización de procesos.</p>
-        <div class="mt-6 flex flex-wrap gap-2 text-xs tracking-wider text-ivory/70">
-          <span class="border hairline rounded px-2.5 py-1">CORE OPTIMIZE</span>
-          <span class="border hairline rounded px-2.5 py-1">CORE SHIELD</span>
-          <span class="border hairline rounded px-2.5 py-1">CORE PULSE</span>
-          <span class="border hairline rounded px-2.5 py-1">CORE ENGINE</span>
-          <span class="border hairline rounded px-2.5 py-1">CORE FLOW</span>
+        <h3 class="mt-5 font-display text-3xl md:text-4xl">BISON <span class="text-gold">SOLUTIONS</span></h3>
+        <p class="mt-4 text-ivory/75 leading-relaxed text-lg" data-en="Cloud engineering and consulting with fixed scope: Azure cost optimization, security and governance, monitoring, architecture and process automation.">Ingeniería y consultoría cloud con alcance fijo: optimización de costos de Azure, seguridad y gobernanza, monitoreo, arquitectura y automatización de procesos.</p>
+        <div class="mt-6 flex flex-wrap gap-2 text-xs tracking-wider text-ivory/75">
+          <span class="border hairline rounded-full px-3 py-1">CORE OPTIMIZE</span>
+          <span class="border hairline rounded-full px-3 py-1">CORE SHIELD</span>
+          <span class="border hairline rounded-full px-3 py-1">CORE PULSE</span>
+          <span class="border hairline rounded-full px-3 py-1">CORE ENGINE</span>
+          <span class="border hairline rounded-full px-3 py-1">CORE FLOW</span>
         </div>
-        <a data-link="solutions" href="#" class="inline-block mt-7 text-gold hover:text-gold-soft font-medium" data-en="See services →">Ver servicios →</a>
+        <a data-link="solutions" href="#" class="inline-flex items-center gap-2 mt-8 btn-gold px-6 py-3" data-en="See services →">Ver servicios →</a>
+      </div>
+    </article>
+
+    <div class="mt-6 grid md:grid-cols-2 lg:grid-cols-4 gap-6" data-stagger>
+      <article class="card rounded-2xl p-7 reveal">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg></div>
+        <div class="mt-6 flex items-center justify-between gap-2"><h3 class="font-display text-lg">INTELLIGENCE</h3><span class="chip border hairline text-ivory/70" data-en="In development">En desarrollo</span></div>
+        <p class="mt-3 text-sm text-ivory/70 leading-relaxed" data-en="Applied AI and intelligent automation: agents built into each company's own processes and data.">Inteligencia artificial aplicada y automatización inteligente: agentes integrados a los procesos y datos de cada empresa.</p>
       </article>
-
-      <article class="card rounded-xl p-8 fade">
-        <div class="flex items-center justify-between gap-3">
-          <h3 class="font-serif text-2xl font-semibold">Bison Intelligence</h3>
-          <span class="chip border hairline text-ivory/70" data-en="In development">En desarrollo</span>
-        </div>
-        <p class="mt-4 text-ivory/70 leading-relaxed" data-en="Applied AI and intelligent automation: agents built into each company's own processes and data.">Inteligencia artificial aplicada y automatización inteligente: agentes integrados a los procesos y datos de cada empresa.</p>
+      <article class="card rounded-2xl p-7 reveal">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 9l2 2-2 2M12 13h4"/></svg></div>
+        <div class="mt-6 flex items-center justify-between gap-2"><h3 class="font-display text-lg">SYSTEMS</h3><span class="chip border hairline text-ivory/70" data-en="In development">En desarrollo</span></div>
+        <p class="mt-3 text-sm text-ivory/70 leading-relaxed" data-en="Software and our own platforms, built from what repeats across service projects. Future home of CORE ONE.">Software y plataformas propias, construidas a partir de lo que se repite en los proyectos de servicios. Aquí nacerá CORE ONE.</p>
       </article>
-
-      <article class="card rounded-xl p-8 fade">
-        <div class="flex items-center justify-between gap-3">
-          <h3 class="font-serif text-2xl font-semibold">Bison Systems</h3>
-          <span class="chip border hairline text-ivory/70" data-en="In development">En desarrollo</span>
-        </div>
-        <p class="mt-4 text-ivory/70 leading-relaxed" data-en="Software and our own platforms, built from what repeats across service projects. Future home of CORE ONE.">Software y plataformas propias, construidas a partir de lo que se repite en los proyectos de servicios. Aquí nacerá CORE ONE.</p>
+      <article class="card rounded-2xl p-7 reveal">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20l6-6 4 4 6-9"/><path d="M15 9h5v5"/></svg></div>
+        <div class="mt-6 flex items-center justify-between gap-2"><h3 class="font-display text-lg">VENTURES</h3><span class="chip border hairline text-ivory/50" data-en="Future">Futuro</span></div>
+        <p class="mt-3 text-sm text-ivory/70 leading-relaxed" data-en="New businesses and investments, funded by what the operating companies generate.">Nuevos negocios e inversiones, financiados con lo que generan las empresas en operación.</p>
       </article>
-
-      <article class="card rounded-xl p-8 fade">
-        <div class="flex items-center justify-between gap-3">
-          <h3 class="font-serif text-2xl font-semibold">Bison Ventures</h3>
-          <span class="chip border hairline text-ivory/50" data-en="Future">Futuro</span>
-        </div>
-        <p class="mt-4 text-ivory/70 leading-relaxed" data-en="New businesses and investments, funded by what the operating companies generate.">Nuevos negocios e inversiones, financiados con lo que generan las empresas en operación.</p>
-      </article>
-
-      <article class="card rounded-xl p-8 fade">
-        <div class="flex items-center justify-between gap-3">
-          <h3 class="font-serif text-2xl font-semibold">Capital · Industries</h3>
-          <span class="chip border hairline text-ivory/50" data-en="Long term">Largo plazo</span>
-        </div>
-        <p class="mt-4 text-ivory/70 leading-relaxed" data-en="The long-term vision of the group: capital management and businesses beyond technology.">La visión de largo plazo del grupo: administración de capital y negocios más allá de la tecnología.</p>
+      <article class="card rounded-2xl p-7 reveal">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg></div>
+        <div class="mt-6 flex items-center justify-between gap-2"><h3 class="font-display text-lg">CAPITAL · INDUSTRIES</h3></div>
+        <span class="chip border hairline text-ivory/50 inline-block mt-2" data-en="Long term">Largo plazo</span>
+        <p class="mt-3 text-sm text-ivory/70 leading-relaxed" data-en="The long-term vision of the group: capital management and businesses beyond technology.">La visión de largo plazo del grupo: administración de capital y negocios más allá de la tecnología.</p>
       </article>
     </div>
   </div>
 </section>
 
-<section id="enfoque" class="border-t hairline bg-iron/40">
-  <div class="max-w-6xl mx-auto px-6 py-24">
-    <p class="chip inline-block text-gold border hairline mb-5" data-en="How we grow">Cómo crecemos</p>
-    <h2 class="font-serif text-4xl md:text-5xl font-semibold max-w-3xl" data-en="Services first. Platforms when the demand is proven.">Servicios primero. Plataformas cuando la demanda está probada.</h2>
-    <div class="mt-14 grid md:grid-cols-4 gap-8">
-      <div class="fade">
-        <p class="font-serif text-5xl text-gold">01</p>
-        <h3 class="mt-3 font-semibold text-lg" data-en="Specialized services">Servicios especializados</h3>
+<!-- Approach -->
+<section id="enfoque" class="relative border-y hairline bg-iron/40 overflow-hidden">
+  <div class="glow steel w-[380px] h-[380px] -bottom-32 -left-24"></div>
+  <div class="relative max-w-7xl mx-auto px-6 py-28">
+    <div class="grid lg:grid-cols-2 gap-10 items-end">
+      <div>
+        <p class="chip inline-block text-gold border hairline mb-5 reveal" data-en="How we grow">Cómo crecemos</p>
+        <h2 class="reveal font-serif text-5xl md:text-6xl font-semibold leading-tight" data-en="Services first. Platforms when the demand is proven.">Servicios primero. Plataformas cuando la demanda está probada.</h2>
+      </div>
+      <p class="reveal text-ivory/70 text-lg leading-relaxed" data-en="We don't build on assumptions. Every product of the group starts as real work for real clients.">No construimos sobre supuestos. Cada producto del grupo empieza como trabajo real para clientes reales.</p>
+    </div>
+    <div class="step-line mt-16 grid md:grid-cols-4 gap-10" data-stagger>
+      <div class="step reveal">
+        <div class="step-dot">I</div>
+        <h3 class="mt-6 font-semibold text-xl" data-en="Specialized services">Servicios especializados</h3>
         <p class="mt-2 text-sm text-ivory/65 leading-relaxed" data-en="Fixed-scope projects with real clients, starting with Azure.">Proyectos de alcance fijo con clientes reales, empezando por Azure.</p>
       </div>
-      <div class="fade">
-        <p class="font-serif text-5xl text-gold">02</p>
-        <h3 class="mt-3 font-semibold text-lg" data-en="Productize what repeats">Productizar lo repetible</h3>
+      <div class="step reveal">
+        <div class="step-dot">II</div>
+        <h3 class="mt-6 font-semibold text-xl" data-en="Productize what repeats">Productizar lo repetible</h3>
         <p class="mt-2 text-sm text-ivory/65 leading-relaxed" data-en="Every repeated step becomes a method, a script or an automation.">Cada paso que se repite se vuelve método, script o automatización.</p>
       </div>
-      <div class="fade">
-        <p class="font-serif text-5xl text-gold">03</p>
-        <h3 class="mt-3 font-semibold text-lg" data-en="Own platforms">Plataformas propias</h3>
-        <p class="mt-2 text-sm text-ivory/65 leading-relaxed" data-en="Software and AI built on proven demand, not assumptions.">Software e IA construidos sobre demanda comprobada, no sobre supuestos.</p>
+      <div class="step reveal">
+        <div class="step-dot">III</div>
+        <h3 class="mt-6 font-semibold text-xl" data-en="Own platforms">Plataformas propias</h3>
+        <p class="mt-2 text-sm text-ivory/65 leading-relaxed" data-en="Software and AI built on proven demand.">Software e IA construidos sobre demanda comprobada.</p>
       </div>
-      <div class="fade">
-        <p class="font-serif text-5xl text-gold">04</p>
-        <h3 class="mt-3 font-semibold text-lg" data-en="New ventures">Nuevos negocios</h3>
+      <div class="step reveal">
+        <div class="step-dot">IV</div>
+        <h3 class="mt-6 font-semibold text-xl" data-en="New ventures">Nuevos negocios</h3>
         <p class="mt-2 text-sm text-ivory/65 leading-relaxed" data-en="Reinvest in new companies, paid for with what the group earns.">Reinvertir en nuevas empresas, pagadas con lo que genera el grupo.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section id="valores" class="border-t hairline">
-  <div class="max-w-6xl mx-auto px-6 py-24 grid md:grid-cols-2 gap-14 items-start">
-    <div>
-      <p class="chip inline-block text-gold border hairline mb-5" data-en="Why the bison">Por qué el bisonte</p>
-      <h2 class="font-serif text-4xl md:text-5xl font-semibold" data-en="Built to last, built to move together.">Hecho para durar y para moverse en manada.</h2>
-      <p class="mt-5 text-ivory/70 leading-relaxed" data-en="The American bison shapes the land it lives on. That is the role we want in our clients' technology: a strong core the rest can grow on.">El bisonte americano transforma el ecosistema donde vive. Ese es el papel que queremos en la tecnología de nuestros clientes: un núcleo fuerte sobre el que lo demás pueda crecer.</p>
+<!-- Values -->
+<section id="valores" class="relative">
+  <div class="max-w-7xl mx-auto px-6 py-28 grid lg:grid-cols-2 gap-14 items-center">
+    <div class="relative reveal">
+      <div class="card-photo rounded-2xl overflow-hidden aspect-[4/5] relative">
+        <div class="photo absolute inset-0" data-img="fur"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-green-deep via-transparent to-transparent"></div>
+        <div class="absolute bottom-6 left-6 right-6">
+          <p class="font-display text-gold tracking-[0.3em] text-xs">BISON BISON</p>
+          <p class="mt-2 font-serif italic text-2xl text-ivory/90" data-en="The animal that shapes its ecosystem.">El animal que transforma su ecosistema.</p>
+        </div>
+      </div>
+      <div class="hidden md:block absolute -bottom-8 -right-8 w-40 h-40 border hairline rounded-2xl -z-10"></div>
     </div>
-    <div class="grid sm:grid-cols-2 gap-5">
-      <div class="card rounded-xl p-6 fade"><h3 class="font-serif text-2xl text-gold" data-en="Strength">Fortaleza</h3><p class="mt-2 text-sm text-ivory/65" data-en="Enterprise-grade engineering, at any size.">Ingeniería de nivel empresarial, para cualquier tamaño.</p></div>
-      <div class="card rounded-xl p-6 fade"><h3 class="font-serif text-2xl text-gold" data-en="Resilience">Resiliencia</h3><p class="mt-2 text-sm text-ivory/65" data-en="Systems designed to keep working when things change.">Sistemas pensados para seguir funcionando cuando todo cambia.</p></div>
-      <div class="card rounded-xl p-6 fade"><h3 class="font-serif text-2xl text-gold" data-en="Adaptability">Adaptabilidad</h3><p class="mt-2 text-sm text-ivory/65" data-en="We start where each client is, not where a template says.">Empezamos donde está cada cliente, no donde dice una plantilla.</p></div>
-      <div class="card rounded-xl p-6 fade"><h3 class="font-serif text-2xl text-gold" data-en="The herd">Manada</h3><p class="mt-2 text-sm text-ivory/65" data-en="We work alongside the client's team, not around it.">Trabajamos con el equipo del cliente, no alrededor de él.</p></div>
+    <div>
+      <p class="chip inline-block text-gold border hairline mb-5 reveal" data-en="Why the bison">Por qué el bisonte</p>
+      <h2 class="reveal font-serif text-5xl md:text-6xl font-semibold leading-tight" data-en="Built to last, built to move together.">Hecho para durar y para moverse en manada.</h2>
+      <p class="reveal mt-6 text-lg text-ivory/70 leading-relaxed" data-en="The American bison shapes the land it lives on. That is the role we want in our clients' technology: a strong core the rest can grow on.">El bisonte americano transforma el ecosistema donde vive. Ese es el papel que queremos en la tecnología de nuestros clientes: un núcleo fuerte sobre el que lo demás pueda crecer.</p>
+      <div class="mt-10 grid sm:grid-cols-2 gap-5" data-stagger>
+        <div class="card rounded-xl p-6 reveal"><p class="font-display text-gold text-lg" data-en="STRENGTH">FORTALEZA</p><p class="mt-2 text-sm text-ivory/65" data-en="Enterprise-grade engineering, at any size.">Ingeniería de nivel empresarial, para cualquier tamaño.</p></div>
+        <div class="card rounded-xl p-6 reveal"><p class="font-display text-gold text-lg" data-en="RESILIENCE">RESILIENCIA</p><p class="mt-2 text-sm text-ivory/65" data-en="Systems designed to keep working when things change.">Sistemas pensados para seguir funcionando cuando todo cambia.</p></div>
+        <div class="card rounded-xl p-6 reveal"><p class="font-display text-gold text-lg" data-en="ADAPTABILITY">ADAPTABILIDAD</p><p class="mt-2 text-sm text-ivory/65" data-en="We start where each client is, not where a template says.">Empezamos donde está cada cliente, no donde dice una plantilla.</p></div>
+        <div class="card rounded-xl p-6 reveal"><p class="font-display text-gold text-lg" data-en="THE HERD">MANADA</p><p class="mt-2 text-sm text-ivory/65" data-en="We work alongside the client's team, not around it.">Trabajamos con el equipo del cliente, no alrededor de él.</p></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="contacto" class="border-t hairline grain">
-  <div class="max-w-4xl mx-auto px-6 py-24 text-center">
-    <h2 class="font-serif text-4xl md:text-6xl font-semibold" data-en="Let's talk about your foundation.">Hablemos de tu base tecnológica.</h2>
-    <p class="mt-5 text-ivory/70 text-lg" data-en="Tell us what you need. We reply on the next business day.">Cuéntanos qué necesitas. Respondemos el siguiente día hábil.</p>
-    <div class="mt-10 flex flex-wrap justify-center gap-4">
-      <a data-link="email" data-subject="Bison Group" href="#" class="bg-gold text-green-deep font-semibold px-7 py-3.5 rounded-md hover:bg-gold-soft transition" data-en="Write to us">Escríbenos</a>
-      <a data-link="solutions" href="#" class="border hairline px-7 py-3.5 rounded-md hover:border-gold/60" data-en="Bison Solutions services">Servicios de Bison Solutions</a>
+<!-- Contact -->
+<section id="contacto" class="hero border-t hairline">
+  <div class="hero-media photo" data-img="lone"></div>
+  <div class="absolute inset-0 bg-green-deep/80" style="z-index:-1"></div>
+  <div class="max-w-4xl mx-auto px-6 py-32 text-center">
+    <svg class="mark mx-auto w-16 h-16 reveal" viewBox="0 0 40 40" aria-hidden="true"><path class="ring" d="M20 2 L36 11 V29 L20 38 L4 29 V11 Z"/><path class="ring-in" d="M20 6 L32.5 13 V27 L20 34 L7.5 27 V13 Z"/><text x="20" y="26.5" text-anchor="middle" font-size="16">B</text></svg>
+    <h2 class="reveal mt-8 font-serif text-5xl md:text-7xl font-semibold leading-tight" data-en="Let's talk about your foundation.">Hablemos de tu base tecnológica.</h2>
+    <p class="reveal mt-6 text-ivory/75 text-lg" data-en="Tell us what you need. We reply on the next business day.">Cuéntanos qué necesitas. Respondemos el siguiente día hábil.</p>
+    <div class="reveal mt-10 flex flex-wrap justify-center gap-4">
+      <a data-link="email" data-subject="Bison Group" href="#" class="btn-gold px-8 py-4" data-en="Write to us">Escríbenos</a>
+      <a data-link="solutions" href="#" class="btn-line px-8 py-4" data-en="Bison Solutions services">Servicios de Bison Solutions</a>
     </div>
   </div>
 </section>
 
 </main>
 
-<footer class="border-t hairline">
-  <div class="max-w-6xl mx-auto px-6 py-10 flex flex-col md:flex-row gap-4 items-center justify-between text-sm text-steel">
-    <p>© 2026 Bison Group. <span data-en="All rights reserved.">Todos los derechos reservados.</span></p>
-    <p class="tracking-[0.2em] text-xs">STRENGTH AT THE CORE</p>
+<footer class="border-t hairline bg-green-deep">
+  <div class="max-w-7xl mx-auto px-6 py-12 grid md:grid-cols-3 gap-8 items-center text-sm text-steel">
+    <div class="flex items-center gap-3">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path class="ring" d="M20 2 L36 11 V29 L20 38 L4 29 V11 Z"/><path class="ring-in" d="M20 6 L32.5 13 V27 L20 34 L7.5 27 V13 Z"/><text x="20" y="26.5" text-anchor="middle" font-size="16">B</text></svg>
+      <span class="font-display tracking-[0.28em] text-ivory/80">BISON GROUP</span>
+    </div>
+    <p class="md:text-center font-display tracking-[0.3em] text-xs text-gold">STRENGTH AT THE CORE</p>
+    <p class="md:text-right">© 2026 Bison Group. <span data-en="All rights reserved.">Todos los derechos reservados.</span> <span data-en="Photos: Unsplash.">Fotos: Unsplash.</span></p>
   </div>
 </footer>
 

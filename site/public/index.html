@@ -7,189 +7,235 @@
 <meta name="description" content="Bison Solutions, de Bison Group: optimización de costos de Azure, seguridad y gobernanza, monitoreo, arquitectura y automatización, con alcance fijo y entregables claros." />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="theme.js"></script>
 <link rel="stylesheet" href="bison.css" />
 </head>
 <body class="font-sans antialiased">
+<div id="progress"></div>
 
-<header class="sticky top-0 z-50 backdrop-blur-md bg-green-deep/80 border-b hairline">
-  <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-    <a href="#top" class="flex items-center gap-3">
-      <span class="w-9 h-9 rounded-md border border-gold/60 flex items-center justify-center font-serif text-xl text-gold">B</span>
-      <span class="leading-tight">
-        <span class="block tracking-[0.25em] text-sm font-semibold">BISON SOLUTIONS</span>
-        <span class="block text-[10px] tracking-[0.2em] text-steel" data-en="A BISON GROUP COMPANY">UNA EMPRESA DE BISON GROUP</span>
+<header class="site-header fixed top-0 inset-x-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-3" aria-label="Bison Solutions">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path class="ring" d="M20 2 L36 11 V29 L20 38 L4 29 V11 Z"/><path class="ring-in" d="M20 6 L32.5 13 V27 L20 34 L7.5 27 V13 Z"/><text x="20" y="26.5" text-anchor="middle" font-size="16">B</text></svg>
+      <span class="leading-none">
+        <span class="block font-display text-[15px] font-semibold tracking-[0.28em]">BISON</span>
+        <span class="block text-[10px] tracking-[0.34em] text-gold mt-1">SOLUTIONS</span>
       </span>
     </a>
-    <nav class="hidden md:flex items-center gap-8 text-sm text-ivory/70">
-      <a href="#servicios" class="hover:text-gold" data-en="Services">Servicios</a>
-      <a href="#proceso" class="hover:text-gold" data-en="How we work">Cómo trabajamos</a>
-      <a href="#preguntas" class="hover:text-gold" data-en="FAQ">Preguntas</a>
-      <a href="#contacto" class="hover:text-gold" data-en="Contact">Contacto</a>
+    <nav class="hidden md:flex items-center gap-9 text-sm text-ivory/75">
+      <a href="#servicios" class="hover:text-gold transition" data-en="Services">Servicios</a>
+      <a href="#proceso" class="hover:text-gold transition" data-en="How we work">Cómo trabajamos</a>
+      <a href="#preguntas" class="hover:text-gold transition" data-en="FAQ">Preguntas</a>
+      <a data-link="group" href="#" class="hover:text-gold transition">Bison Group</a>
     </nav>
-    <button id="lang-toggle" class="text-xs tracking-widest border hairline rounded px-3 py-1.5 text-ivory/80 hover:text-gold">EN</button>
+    <div class="flex items-center gap-3">
+      <button id="lang-toggle" class="text-xs tracking-widest btn-line px-3 py-1.5 text-ivory/85">EN</button>
+      <a data-link="email" data-subject="Diagnóstico Bison Solutions" href="#" class="hidden sm:inline-block btn-gold text-sm px-4 py-2" data-en="Contact">Contacto</a>
+    </div>
   </div>
 </header>
 
 <main id="top">
 
 <!-- Hero -->
-<section class="grain">
-  <div class="max-w-6xl mx-auto px-6 pt-24 pb-24 md:pt-32 md:pb-32 grid lg:grid-cols-5 gap-12 items-center">
-    <div class="lg:col-span-3">
-      <p class="chip inline-block border hairline text-gold mb-8" data-en="Cloud · FinOps · Security · Automation">Nube · FinOps · Seguridad · Automatización</p>
-      <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl leading-[1.04] font-semibold" data-en="Cloud engineering with fixed scope and results you can measure.">Ingeniería cloud con alcance fijo y resultados que se pueden medir.</h1>
-      <p class="mt-7 max-w-xl text-lg text-ivory/75 leading-relaxed" data-en="We review, secure and automate your cloud through closed-scope projects, transparent pricing and clear deliverables. We start with Azure.">Revisamos, aseguramos y automatizamos tu nube con proyectos de alcance cerrado, precio transparente y entregables claros. Empezamos por Azure.</p>
-      <div class="mt-10 flex flex-wrap gap-4">
-        <a data-link="email" data-subject="Diagnóstico Bison Solutions" href="#" class="bg-gold text-green-deep font-semibold px-6 py-3 rounded-md hover:bg-gold-soft transition" data-en="Request a diagnostic">Solicita un diagnóstico</a>
-        <a href="#servicios" class="border hairline px-6 py-3 rounded-md text-ivory/85 hover:border-gold/60" data-en="See services">Ver servicios</a>
+<section class="hero min-h-[100svh] flex items-center">
+  <div class="hero-media photo" data-img="racks"></div>
+  <div class="hero-shade"></div>
+  <div class="glow gold w-[380px] h-[380px] top-1/3 -right-32"></div>
+  <div class="max-w-7xl mx-auto px-6 w-full pt-32 pb-20 grid lg:grid-cols-12 gap-12 items-center">
+    <div class="lg:col-span-7">
+      <p class="chip live inline-block border hairline text-gold mb-8 reveal" data-en="A Bison Group company">Una empresa de Bison Group</p>
+      <h1 class="reveal font-serif font-semibold leading-[1.0] text-5xl md:text-7xl">
+        <span data-en="Cloud engineering for your">Ingeniería cloud para tu</span><br />
+        <span class="rotator italic text-gradient" data-words="costo.|seguridad.|operación.|crecimiento." data-words-en="costs.|security.|operations.|growth."></span>
+      </h1>
+      <p class="reveal mt-8 max-w-xl text-lg md:text-xl text-ivory/80 leading-relaxed" style="--d:.15s" data-en="We review, secure and automate your cloud through closed-scope projects, transparent pricing and clear deliverables. We start with Azure.">Revisamos, aseguramos y automatizamos tu nube con proyectos de alcance cerrado, precio transparente y entregables claros. Empezamos por Azure.</p>
+      <div class="reveal mt-10 flex flex-wrap gap-4" style="--d:.3s">
+        <a data-link="email" data-subject="Diagnóstico Bison Solutions" href="#" class="btn-gold px-7 py-3.5" data-en="Request a diagnostic">Solicita un diagnóstico</a>
+        <a href="#servicios" class="btn-line px-7 py-3.5 text-ivory/90" data-en="See services">Ver servicios</a>
       </div>
     </div>
-    <div class="lg:col-span-2">
-      <div class="card rounded-xl p-7">
-        <p class="text-xs tracking-[0.2em] text-gold uppercase" data-en="What you get from a diagnostic">Lo que recibes en un diagnóstico</p>
-        <ul class="mt-5 space-y-4 text-sm text-ivory/80">
-          <li class="flex gap-3"><span class="text-gold">—</span><span data-en="A baseline of your current spend and setup.">Una línea base de tu gasto y configuración actual.</span></li>
-          <li class="flex gap-3"><span class="text-gold">—</span><span data-en="Findings ranked by impact, effort and risk.">Hallazgos priorizados por impacto, esfuerzo y riesgo.</span></li>
-          <li class="flex gap-3"><span class="text-gold">—</span><span data-en="A 30-day plan: what to check, who acts, how to confirm the result.">Un plan de 30 días: qué validar, quién actúa y cómo comprobar el resultado.</span></li>
-          <li class="flex gap-3"><span class="text-gold">—</span><span data-en="Temporary, read-only access. You keep control.">Acceso temporal y de solo lectura. Tú conservas el control.</span></li>
+    <div class="lg:col-span-5 reveal" style="--d:.35s">
+      <div class="card rounded-2xl p-8 backdrop-blur-sm">
+        <div class="flex items-center justify-between">
+          <p class="text-xs tracking-[0.25em] text-gold uppercase" data-en="What a diagnostic delivers">Lo que entrega un diagnóstico</p>
+          <span class="font-display text-gold/60 text-xs">CORE</span>
+        </div>
+        <ul class="mt-6 space-y-5 text-sm text-ivory/85">
+          <li class="flex gap-4"><span class="step-dot !w-9 !h-9 text-xs flex-none">1</span><span class="pt-2" data-en="A baseline of your current spend and setup.">Una línea base de tu gasto y configuración actual.</span></li>
+          <li class="flex gap-4"><span class="step-dot !w-9 !h-9 text-xs flex-none">2</span><span class="pt-2" data-en="Findings ranked by impact, effort and risk.">Hallazgos priorizados por impacto, esfuerzo y riesgo.</span></li>
+          <li class="flex gap-4"><span class="step-dot !w-9 !h-9 text-xs flex-none">3</span><span class="pt-2" data-en="A 30-day plan: what to check, who acts, how to confirm.">Un plan de 30 días: qué validar, quién actúa y cómo comprobarlo.</span></li>
+          <li class="flex gap-4"><span class="step-dot !w-9 !h-9 text-xs flex-none">4</span><span class="pt-2" data-en="Temporary, read-only access. You keep control.">Acceso temporal y de solo lectura. Tú conservas el control.</span></li>
         </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Technology strip -->
+<section class="border-y hairline bg-iron/40 py-8">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row md:items-center gap-6">
+    <p class="text-[11px] tracking-[0.3em] uppercase text-steel md:w-56 flex-none" data-en="Technologies we work with">Tecnologías con las que trabajamos</p>
+    <div class="marquee flex-1">
+      <div class="marquee-track">
+        <span class="tech"><span class="tech-badge">Az</span>Microsoft Azure</span>
+        <span class="tech"><span class="tech-icon" style="--icon:url(icons/googlecloud.svg)"></span>Google Cloud</span>
+        <span class="tech"><span class="tech-badge">AWS</span>Amazon Web Services</span>
+        <span class="tech"><span class="tech-icon" style="--icon:url(icons/terraform.svg)"></span>Terraform</span>
+        <span class="tech"><span class="tech-badge">Arc</span>Azure Arc</span>
+        <span class="tech"><span class="tech-icon" style="--icon:url(icons/vmware.svg)"></span>VMware</span>
+        <span class="tech"><span class="tech-badge">IaC</span>Bicep</span>
+        <span class="tech"><span class="tech-badge">KQL</span>Log Analytics</span>
+        <span class="tech"><span class="tech-badge">PAM</span>CyberArk</span>
+        <span class="tech"><span class="tech-icon" style="--icon:url(icons/linux.svg)"></span>Linux</span>
+        <span class="tech"><span class="tech-badge">CI/CD</span>Azure DevOps</span>
       </div>
     </div>
   </div>
 </section>
 
 <!-- Services -->
-<section id="servicios" class="border-t hairline">
-  <div class="max-w-6xl mx-auto px-6 py-24">
-    <p class="chip inline-block text-gold border hairline mb-5" data-en="Services">Servicios</p>
-    <h2 class="font-serif text-4xl md:text-5xl font-semibold max-w-3xl" data-en="The CORE portfolio">El portafolio CORE</h2>
-    <p class="mt-5 max-w-2xl text-ivory/70 leading-relaxed" data-en="Each service has a defined scope, deliverables and exclusions before we start. Price is fixed per project and quoted after a scoping call.">Cada servicio tiene alcance, entregables y exclusiones definidos antes de empezar. El precio es fijo por proyecto y se cotiza después de una llamada de alcance.</p>
+<section id="servicios" class="relative overflow-hidden">
+  <div class="absolute inset-0 grid-lines opacity-60"></div>
+  <div class="outline-word absolute -left-6 top-6 text-[15vw] hidden lg:block" data-parallax="0.1">CORE</div>
+  <div class="relative max-w-7xl mx-auto px-6 py-28">
+    <div class="grid lg:grid-cols-2 gap-10 items-end">
+      <div>
+        <p class="chip inline-block text-gold border hairline mb-5 reveal" data-en="Services">Servicios</p>
+        <h2 class="reveal font-serif text-5xl md:text-6xl font-semibold leading-tight"><span data-en="The">El portafolio</span> <span class="font-display text-gold">CORE</span></h2>
+      </div>
+      <p class="reveal text-lg text-ivory/70 leading-relaxed" data-en="Each service has a defined scope, deliverables and exclusions before we start. Price is fixed per project and quoted after a scoping call.">Cada servicio tiene alcance, entregables y exclusiones definidos antes de empezar. El precio es fijo por proyecto y se cotiza después de una llamada de alcance.</p>
+    </div>
 
-    <div class="mt-14 grid md:grid-cols-2 gap-6">
-      <!-- OPTIMIZE -->
-      <article class="card rounded-xl p-8 fade">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <h3 class="font-serif text-3xl font-semibold">CORE OPTIMIZE</h3>
-          <span class="chip bg-gold/15 text-gold border border-gold/40" data-en="Pilot program">Programa piloto</span>
+    <!-- Pilot services -->
+    <div class="mt-16 grid lg:grid-cols-2 gap-6" data-stagger>
+      <article class="card rounded-2xl overflow-hidden reveal">
+        <div class="p-8 md:p-10">
+          <div class="flex items-start justify-between gap-4">
+            <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 6-7"/><path d="M16 7h4v4"/></svg></div>
+            <span class="chip live bg-gold/15 text-gold border border-gold/40" data-en="Pilot program">Programa piloto</span>
+          </div>
+          <h3 class="mt-6 font-display text-3xl">CORE <span class="text-gold">OPTIMIZE</span></h3>
+          <p class="mt-1 text-gold-soft text-sm" data-en="Azure cost and operations diagnostic">Diagnóstico de costos y operación de Azure</p>
+          <p class="mt-5 text-ivory/80 leading-relaxed text-lg" data-en="Understand what is driving your Azure spend and leave with a 30-day action plan.">Entiende qué está elevando tu gasto de Azure y sal de la revisión con un plan de acción de 30 días.</p>
+          <ul class="mt-6 grid sm:grid-cols-2 gap-3 text-sm text-ivory/70">
+            <li class="border hairline rounded-lg p-3" data-en="1 tenant, up to 2 subscriptions and 90 days of cost data.">1 tenant, hasta 2 suscripciones y 90 días de costos.</li>
+            <li class="border hairline rounded-lg p-3" data-en="Spend by service and resource group, tags, budgets and alerts.">Gasto por servicio y grupo de recursos, etiquetas, presupuestos y alertas.</li>
+            <li class="border hairline rounded-lg p-3" data-en="Up to five prioritized findings, each with its estimated saving.">Hasta cinco hallazgos priorizados, cada uno con su ahorro estimado.</li>
+            <li class="border hairline rounded-lg p-3" data-en="Kickoff session and results presentation.">Sesión de arranque y presentación de resultados.</li>
+          </ul>
         </div>
-        <p class="mt-2 text-gold-soft text-sm" data-en="Azure cost and operations diagnostic">Diagnóstico de costos y operación de Azure</p>
-        <p class="mt-4 text-ivory/75 leading-relaxed" data-en="Understand what is driving your Azure spend and leave with a 30-day action plan.">Entiende qué está elevando tu gasto de Azure y sal de la revisión con un plan de acción de 30 días.</p>
-        <ul class="mt-5 space-y-2 text-sm text-ivory/70">
-          <li data-en="• 1 tenant and up to 2 subscriptions, up to 90 days of cost data.">• 1 tenant y hasta 2 suscripciones, hasta 90 días de costos.</li>
-          <li data-en="• Spend by service and resource group, tag coverage, budgets and alerts.">• Gasto por servicio y grupo de recursos, etiquetas, presupuestos y alertas.</li>
-          <li data-en="• Up to five prioritized findings, each with its estimated saving.">• Hasta cinco hallazgos priorizados, cada uno con su ahorro estimado.</li>
-          <li data-en="• Kickoff session and results presentation.">• Sesión de arranque y presentación de resultados.</li>
-        </ul>
       </article>
 
-      <!-- SHIELD -->
-      <article class="card rounded-xl p-8 fade">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <h3 class="font-serif text-3xl font-semibold">CORE SHIELD</h3>
-          <span class="chip bg-gold/15 text-gold border border-gold/40" data-en="Pilot program">Programa piloto</span>
+      <article class="card rounded-2xl overflow-hidden reveal">
+        <div class="p-8 md:p-10">
+          <div class="flex items-start justify-between gap-4">
+            <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+            <span class="chip live bg-gold/15 text-gold border border-gold/40" data-en="Pilot program">Programa piloto</span>
+          </div>
+          <h3 class="mt-6 font-display text-3xl">CORE <span class="text-gold">SHIELD</span></h3>
+          <p class="mt-1 text-gold-soft text-sm" data-en="Security, governance and compliance">Seguridad, gobernanza y cumplimiento</p>
+          <p class="mt-5 text-ivory/80 leading-relaxed text-lg" data-en="A review of your cloud's security and governance controls, each one backed by evidence.">Una revisión de los controles de seguridad y gobernanza de tu nube, cada uno respaldado con evidencia.</p>
+          <ul class="mt-6 grid sm:grid-cols-2 gap-3 text-sm text-ivory/70">
+            <li class="border hairline rounded-lg p-3" data-en="Identity, network exposure, data protection and policies.">Identidades, exposición de red, protección de datos y políticas.</li>
+            <li class="border hairline rounded-lg p-3" data-en="Every control reviewed with evidence, not a findings quota.">Todos los controles revisados con evidencia, sin cuotas de hallazgos.</li>
+            <li class="border hairline rounded-lg p-3" data-en="Prioritized remediation plan for your team.">Plan de remediación priorizado para tu equipo.</li>
+            <li class="border hairline rounded-lg p-3" data-en="Read-only access (Reader and Security Reader).">Acceso de solo lectura (Reader y Security Reader).</li>
+          </ul>
         </div>
-        <p class="mt-2 text-gold-soft text-sm" data-en="Security, governance and compliance">Seguridad, gobernanza y cumplimiento</p>
-        <p class="mt-4 text-ivory/75 leading-relaxed" data-en="A review of your cloud's security and governance controls, each one backed by evidence.">Una revisión de los controles de seguridad y gobernanza de tu nube, cada uno respaldado con evidencia.</p>
-        <ul class="mt-5 space-y-2 text-sm text-ivory/70">
-          <li data-en="• Identity, network exposure, data protection and policies.">• Identidades, exposición de red, protección de datos y políticas.</li>
-          <li data-en="• Every control reviewed with evidence, not a findings quota.">• Todos los controles revisados con evidencia, sin cuotas de hallazgos.</li>
-          <li data-en="• Prioritized remediation plan for your team.">• Plan de remediación priorizado para tu equipo.</li>
-          <li data-en="• Read-only access (Reader and Security Reader).">• Acceso de solo lectura (Reader y Security Reader).</li>
-        </ul>
       </article>
+    </div>
 
-      <!-- PULSE -->
-      <article class="card rounded-xl p-7 fade">
-        <div class="flex items-center justify-between gap-3">
-          <h3 class="font-serif text-2xl font-semibold">CORE PULSE</h3>
-          <span class="chip border hairline text-ivory/70" data-en="Coming soon">Próximamente</span>
-        </div>
-        <p class="mt-2 text-gold-soft text-sm" data-en="Monitoring and observability">Monitoreo y observabilidad</p>
-        <p class="mt-3 text-ivory/70 text-sm leading-relaxed" data-en="Ongoing monthly follow-up of cost, health and alerts so changes don't go unnoticed.">Seguimiento mensual de costos, salud y alertas para que ningún cambio pase desapercibido.</p>
+    <!-- Coming services -->
+    <div class="mt-6 grid md:grid-cols-2 lg:grid-cols-4 gap-6" data-stagger>
+      <article class="card rounded-2xl p-7 reveal">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12h4l3-7 4 14 3-7h6"/></svg></div>
+        <div class="mt-6 flex items-center justify-between gap-2"><h3 class="font-display text-lg">CORE PULSE</h3><span class="chip border hairline text-ivory/70" data-en="Soon">Pronto</span></div>
+        <p class="mt-1 text-gold-soft text-xs" data-en="Monitoring and observability">Monitoreo y observabilidad</p>
+        <p class="mt-3 text-sm text-ivory/70 leading-relaxed" data-en="Monthly follow-up of cost, health and alerts so changes don't go unnoticed.">Seguimiento mensual de costos, salud y alertas para que ningún cambio pase desapercibido.</p>
       </article>
-
-      <!-- ENGINE -->
-      <article class="card rounded-xl p-7 fade">
-        <div class="flex items-center justify-between gap-3">
-          <h3 class="font-serif text-2xl font-semibold">CORE ENGINE</h3>
-          <span class="chip border hairline text-ivory/70" data-en="Coming soon">Próximamente</span>
-        </div>
-        <p class="mt-2 text-gold-soft text-sm" data-en="Architecture and engineering">Arquitectura e ingeniería</p>
-        <p class="mt-3 text-ivory/70 text-sm leading-relaxed" data-en="Design and build of cloud foundations, such as an Azure Landing Zone, with infrastructure as code.">Diseño y construcción de bases en la nube, como una Azure Landing Zone, con infraestructura como código.</p>
+      <article class="card rounded-2xl p-7 reveal">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l9 5v10l-9 5-9-5V7l9-5z"/><path d="M12 22V12M3 7l9 5 9-5"/></svg></div>
+        <div class="mt-6 flex items-center justify-between gap-2"><h3 class="font-display text-lg">CORE ENGINE</h3><span class="chip border hairline text-ivory/70" data-en="Soon">Pronto</span></div>
+        <p class="mt-1 text-gold-soft text-xs" data-en="Architecture and engineering">Arquitectura e ingeniería</p>
+        <p class="mt-3 text-sm text-ivory/70 leading-relaxed" data-en="Design and build of cloud foundations, such as an Azure Landing Zone, with infrastructure as code.">Diseño y construcción de bases en la nube, como una Azure Landing Zone, con infraestructura como código.</p>
       </article>
-
-      <!-- FLOW -->
-      <article class="card rounded-xl p-7 fade">
-        <div class="flex items-center justify-between gap-3">
-          <h3 class="font-serif text-2xl font-semibold">CORE FLOW</h3>
-          <span class="chip border hairline text-ivory/70" data-en="Coming soon">Próximamente</span>
-        </div>
-        <p class="mt-2 text-gold-soft text-sm" data-en="AI process automation">Automatización de procesos con IA</p>
-        <p class="mt-3 text-ivory/70 text-sm leading-relaxed" data-en="Automate the repetitive work of operations and IT with workflows and AI agents.">Automatización del trabajo repetitivo de operación y TI con flujos y agentes de IA.</p>
+      <article class="card rounded-2xl p-7 reveal">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.5 6h9M6.5 8.2l4.2 7.6M17.5 8.2l-4.2 7.6"/></svg></div>
+        <div class="mt-6 flex items-center justify-between gap-2"><h3 class="font-display text-lg">CORE FLOW</h3><span class="chip border hairline text-ivory/70" data-en="Soon">Pronto</span></div>
+        <p class="mt-1 text-gold-soft text-xs" data-en="AI process automation">Automatización de procesos con IA</p>
+        <p class="mt-3 text-sm text-ivory/70 leading-relaxed" data-en="Automate the repetitive work of operations and IT with workflows and AI agents.">Automatización del trabajo repetitivo de operación y TI con flujos y agentes de IA.</p>
       </article>
-
-      <!-- ONE -->
-      <article class="card rounded-xl p-7 fade">
-        <div class="flex items-center justify-between gap-3">
-          <h3 class="font-serif text-2xl font-semibold">CORE ONE</h3>
-          <span class="chip border hairline text-ivory/50" data-en="In development">En desarrollo</span>
-        </div>
-        <p class="mt-2 text-gold-soft text-sm" data-en="Platform">Plataforma</p>
-        <p class="mt-3 text-ivory/70 text-sm leading-relaxed" data-en="Our own platform, built with Bison Systems from what repeats across these services.">Plataforma propia, construida con Bison Systems a partir de lo que se repite en estos servicios.</p>
+      <article class="card rounded-2xl p-7 reveal">
+        <div class="icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12h8M12 8v8"/></svg></div>
+        <div class="mt-6 flex items-center justify-between gap-2"><h3 class="font-display text-lg">CORE ONE</h3><span class="chip border hairline text-ivory/50" data-en="In development">En desarrollo</span></div>
+        <p class="mt-1 text-gold-soft text-xs" data-en="Platform">Plataforma</p>
+        <p class="mt-3 text-sm text-ivory/70 leading-relaxed" data-en="Our own platform, built with Bison Systems from what repeats across these services.">Plataforma propia, construida con Bison Systems a partir de lo que se repite en estos servicios.</p>
       </article>
     </div>
   </div>
 </section>
 
 <!-- Who it's for -->
-<section class="border-t hairline bg-iron/40">
-  <div class="max-w-6xl mx-auto px-6 py-24">
-    <p class="chip inline-block text-gold border hairline mb-5" data-en="Who it's for">Para quién</p>
-    <h2 class="font-serif text-4xl md:text-5xl font-semibold max-w-3xl" data-en="Teams that run on the cloud and need clear answers.">Equipos que viven en la nube y necesitan respuestas claras.</h2>
-    <div class="mt-12 grid md:grid-cols-3 gap-6">
-      <div class="card rounded-xl p-7 fade">
-        <h3 class="font-semibold text-lg" data-en="Mid-size companies on Azure">Empresas medianas con Azure</h3>
-        <p class="mt-3 text-sm text-ivory/65 leading-relaxed" data-en="Recurring cloud spend that is hard to explain or allocate, and no dedicated optimization specialist.">Gasto recurrente en la nube difícil de explicar o asignar, y sin un especialista dedicado a optimizarlo.</p>
+<section class="border-y hairline bg-iron/40">
+  <div class="max-w-7xl mx-auto px-6 py-28 grid lg:grid-cols-2 gap-14 items-center">
+    <div class="reveal card-photo rounded-2xl overflow-hidden aspect-[4/3] relative order-last lg:order-first">
+      <div class="photo absolute inset-0" data-img="engineer"></div>
+      <div class="absolute inset-0 bg-gradient-to-tr from-green-deep/80 via-green-deep/20 to-transparent"></div>
+      <div class="absolute left-6 bottom-6 card rounded-xl px-5 py-4">
+        <p class="font-display text-gold text-xs tracking-[0.25em]" data-en="EXPERIENCE">EXPERIENCIA</p>
+        <p class="mt-1 text-sm text-ivory/85" data-en="8+ years of client-facing consulting">Más de 8 años de consultoría de cara al cliente</p>
       </div>
-      <div class="card rounded-xl p-7 fade">
-        <h3 class="font-semibold text-lg" data-en="Software and SaaS agencies">Agencias de software y SaaS</h3>
-        <p class="mt-3 text-sm text-ivory/65 leading-relaxed" data-en="Several client environments to keep secure and under budget at the same time.">Varios ambientes de clientes que mantener seguros y dentro de presupuesto al mismo tiempo.</p>
-      </div>
-      <div class="card rounded-xl p-7 fade">
-        <h3 class="font-semibold text-lg" data-en="MSPs and consultancies">MSPs y consultoras</h3>
-        <p class="mt-3 text-sm text-ivory/65 leading-relaxed" data-en="Partners who want to offer FinOps and cloud security to their own clients, with our engineering behind them.">Socios que quieren ofrecer FinOps y seguridad cloud a sus clientes, con nuestra ingeniería detrás.</p>
+    </div>
+    <div>
+      <p class="chip inline-block text-gold border hairline mb-5 reveal" data-en="Who it's for">Para quién</p>
+      <h2 class="reveal font-serif text-5xl md:text-6xl font-semibold leading-tight" data-en="Teams that run on the cloud and need clear answers.">Equipos que viven en la nube y necesitan respuestas claras.</h2>
+      <div class="mt-10 space-y-4" data-stagger>
+        <div class="card rounded-xl p-6 reveal flex gap-5">
+          <span class="font-display text-gold text-xl">I</span>
+          <div><h3 class="font-semibold" data-en="Mid-size companies on Azure">Empresas medianas con Azure</h3><p class="mt-1 text-sm text-ivory/65" data-en="Recurring cloud spend that is hard to explain, and no dedicated optimization specialist.">Gasto recurrente en la nube difícil de explicar, y sin un especialista dedicado a optimizarlo.</p></div>
+        </div>
+        <div class="card rounded-xl p-6 reveal flex gap-5">
+          <span class="font-display text-gold text-xl">II</span>
+          <div><h3 class="font-semibold" data-en="Software and SaaS agencies">Agencias de software y SaaS</h3><p class="mt-1 text-sm text-ivory/65" data-en="Several client environments to keep secure and under budget at the same time.">Varios ambientes de clientes que mantener seguros y dentro de presupuesto al mismo tiempo.</p></div>
+        </div>
+        <div class="card rounded-xl p-6 reveal flex gap-5">
+          <span class="font-display text-gold text-xl">III</span>
+          <div><h3 class="font-semibold" data-en="MSPs and consultancies">MSPs y consultoras</h3><p class="mt-1 text-sm text-ivory/65" data-en="Partners who want to offer FinOps and cloud security to their clients, with our engineering behind them.">Socios que quieren ofrecer FinOps y seguridad cloud a sus clientes, con nuestra ingeniería detrás.</p></div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- Process -->
-<section id="proceso" class="border-t hairline">
-  <div class="max-w-6xl mx-auto px-6 py-24">
-    <p class="chip inline-block text-gold border hairline mb-5" data-en="How we work">Cómo trabajamos</p>
-    <h2 class="font-serif text-4xl md:text-5xl font-semibold max-w-3xl" data-en="Four steps, no surprises.">Cuatro pasos, sin sorpresas.</h2>
-    <div class="mt-14 grid md:grid-cols-4 gap-8">
-      <div class="fade">
-        <p class="font-serif text-5xl text-gold">01</p>
-        <h3 class="mt-3 font-semibold text-lg" data-en="Scoping call">Llamada de alcance</h3>
+<section id="proceso" class="relative overflow-hidden">
+  <div class="glow steel w-[380px] h-[380px] -top-24 -right-24"></div>
+  <div class="relative max-w-7xl mx-auto px-6 py-28">
+    <p class="chip inline-block text-gold border hairline mb-5 reveal" data-en="How we work">Cómo trabajamos</p>
+    <h2 class="reveal font-serif text-5xl md:text-6xl font-semibold leading-tight max-w-3xl" data-en="Four steps, no surprises.">Cuatro pasos, sin sorpresas.</h2>
+    <div class="step-line mt-16 grid md:grid-cols-4 gap-10" data-stagger>
+      <div class="step reveal">
+        <div class="step-dot">I</div>
+        <h3 class="mt-6 font-semibold text-xl" data-en="Scoping call">Llamada de alcance</h3>
         <p class="mt-2 text-sm text-ivory/65 leading-relaxed" data-en="We agree on what we review, what we deliver and what is out of scope. Then you get a fixed quote.">Acordamos qué revisamos, qué entregamos y qué queda fuera. Después recibes una cotización fija.</p>
       </div>
-      <div class="fade">
-        <p class="font-serif text-5xl text-gold">02</p>
-        <h3 class="mt-3 font-semibold text-lg" data-en="Read-only access">Acceso de solo lectura</h3>
+      <div class="step reveal">
+        <div class="step-dot">II</div>
+        <h3 class="mt-6 font-semibold text-xl" data-en="Read-only access">Acceso de solo lectura</h3>
         <p class="mt-2 text-sm text-ivory/65 leading-relaxed" data-en="Authorized exports or temporary read-only roles, at the smallest scope needed. We never ask for passwords.">Exportaciones autorizadas o roles temporales de solo lectura, al menor alcance posible. Nunca pedimos contraseñas.</p>
       </div>
-      <div class="fade">
-        <p class="font-serif text-5xl text-gold">03</p>
-        <h3 class="mt-3 font-semibold text-lg" data-en="Analysis">Análisis</h3>
+      <div class="step reveal">
+        <div class="step-dot">III</div>
+        <h3 class="mt-6 font-semibold text-xl" data-en="Analysis">Análisis</h3>
         <p class="mt-2 text-sm text-ivory/65 leading-relaxed" data-en="We check every finding with the owner of each workload before recommending a change.">Validamos cada hallazgo con el responsable de cada carga antes de recomendar un cambio.</p>
       </div>
-      <div class="fade">
-        <p class="font-serif text-5xl text-gold">04</p>
-        <h3 class="mt-3 font-semibold text-lg" data-en="Results and plan">Resultados y plan</h3>
+      <div class="step reveal">
+        <div class="step-dot">IV</div>
+        <h3 class="mt-6 font-semibold text-xl" data-en="Results and plan">Resultados y plan</h3>
         <p class="mt-2 text-sm text-ivory/65 leading-relaxed" data-en="We present the findings and a 30-day plan your team can act on.">Presentamos los hallazgos y un plan de 30 días con el que tu equipo puede actuar.</p>
       </div>
     </div>
@@ -197,71 +243,83 @@
 </section>
 
 <!-- Why -->
-<section class="border-t hairline bg-iron/40">
-  <div class="max-w-6xl mx-auto px-6 py-24">
-    <p class="chip inline-block text-gold border hairline mb-5" data-en="Why Bison Solutions">Por qué Bison Solutions</p>
-    <div class="mt-6 grid md:grid-cols-3 gap-6">
-      <div class="card rounded-xl p-7 fade"><h3 class="font-serif text-2xl text-gold" data-en="Enterprise engineering">Ingeniería empresarial</h3><p class="mt-2 text-sm text-ivory/65 leading-relaxed" data-en="The methods used in large environments, sized for your company.">Los métodos de los grandes ambientes, a la medida de tu empresa.</p></div>
-      <div class="card rounded-xl p-7 fade"><h3 class="font-serif text-2xl text-gold" data-en="Fixed scope">Alcance fijo</h3><p class="mt-2 text-sm text-ivory/65 leading-relaxed" data-en="You know what you will receive and what it costs before we start.">Sabes qué vas a recibir y cuánto cuesta antes de empezar.</p></div>
-      <div class="card rounded-xl p-7 fade"><h3 class="font-serif text-2xl text-gold" data-en="Measurable results">Resultados medibles</h3><p class="mt-2 text-sm text-ivory/65 leading-relaxed" data-en="Every finding comes with its estimated impact and how to confirm it. No generic promises.">Cada hallazgo trae su impacto estimado y cómo comprobarlo. Sin promesas genéricas.</p></div>
-      <div class="card rounded-xl p-7 fade"><h3 class="font-serif text-2xl text-gold" data-en="Transparent pricing">Precio transparente</h3><p class="mt-2 text-sm text-ivory/65 leading-relaxed" data-en="One price per project, quoted in writing. No surprise hours.">Un precio por proyecto, cotizado por escrito. Sin horas sorpresa.</p></div>
-      <div class="card rounded-xl p-7 fade"><h3 class="font-serif text-2xl text-gold" data-en="You keep control">Tú conservas el control</h3><p class="mt-2 text-sm text-ivory/65 leading-relaxed" data-en="Read-only access, no production changes without your team.">Acceso de solo lectura y ningún cambio en producción sin tu equipo.</p></div>
-      <div class="card rounded-xl p-7 fade"><h3 class="font-serif text-2xl text-gold" data-en="Client-facing experience">Experiencia de cara al cliente</h3><p class="mt-2 text-sm text-ivory/65 leading-relaxed" data-en="More than 8 years of client-facing technology consulting.">Más de 8 años de consultoría tecnológica de cara al cliente.</p></div>
+<section class="relative border-y hairline">
+  <div class="absolute inset-0 photo opacity-25" data-img="switch"></div>
+  <div class="absolute inset-0 bg-gradient-to-b from-green-deep via-green-deep/90 to-green-deep"></div>
+  <div class="relative max-w-7xl mx-auto px-6 py-28">
+    <p class="chip inline-block text-gold border hairline mb-5 reveal" data-en="Why Bison Solutions">Por qué Bison Solutions</p>
+    <div class="mt-6 grid md:grid-cols-3 gap-6" data-stagger>
+      <div class="card rounded-xl p-7 reveal"><p class="font-display text-gold text-lg" data-en="ENTERPRISE ENGINEERING">INGENIERÍA EMPRESARIAL</p><p class="mt-3 text-sm text-ivory/70 leading-relaxed" data-en="The methods used in large environments, sized for your company.">Los métodos de los grandes ambientes, a la medida de tu empresa.</p></div>
+      <div class="card rounded-xl p-7 reveal"><p class="font-display text-gold text-lg" data-en="FIXED SCOPE">ALCANCE FIJO</p><p class="mt-3 text-sm text-ivory/70 leading-relaxed" data-en="You know what you will receive and what it costs before we start.">Sabes qué vas a recibir y cuánto cuesta antes de empezar.</p></div>
+      <div class="card rounded-xl p-7 reveal"><p class="font-display text-gold text-lg" data-en="MEASURABLE RESULTS">RESULTADOS MEDIBLES</p><p class="mt-3 text-sm text-ivory/70 leading-relaxed" data-en="Every finding comes with its estimated impact and how to confirm it. No generic promises.">Cada hallazgo trae su impacto estimado y cómo comprobarlo. Sin promesas genéricas.</p></div>
+      <div class="card rounded-xl p-7 reveal"><p class="font-display text-gold text-lg" data-en="TRANSPARENT PRICING">PRECIO TRANSPARENTE</p><p class="mt-3 text-sm text-ivory/70 leading-relaxed" data-en="One price per project, quoted in writing. No surprise hours.">Un precio por proyecto, cotizado por escrito. Sin horas sorpresa.</p></div>
+      <div class="card rounded-xl p-7 reveal"><p class="font-display text-gold text-lg" data-en="YOU KEEP CONTROL">TÚ CONSERVAS EL CONTROL</p><p class="mt-3 text-sm text-ivory/70 leading-relaxed" data-en="Read-only access, no production changes without your team.">Acceso de solo lectura y ningún cambio en producción sin tu equipo.</p></div>
+      <div class="card rounded-xl p-7 reveal"><p class="font-display text-gold text-lg" data-en="CLIENT-FACING">DE CARA AL CLIENTE</p><p class="mt-3 text-sm text-ivory/70 leading-relaxed" data-en="More than 8 years of client-facing technology consulting.">Más de 8 años de consultoría tecnológica de cara al cliente.</p></div>
     </div>
   </div>
 </section>
 
 <!-- FAQ -->
-<section id="preguntas" class="border-t hairline">
-  <div class="max-w-3xl mx-auto px-6 py-24">
-    <p class="chip inline-block text-gold border hairline mb-5" data-en="Frequently asked questions">Preguntas frecuentes</p>
-    <div class="mt-6 divide-y divide-gold/15 border-y hairline">
-      <details class="py-5">
-        <summary class="flex justify-between items-center gap-6 font-medium"><span data-en="Do you need access to my cloud?">¿Necesitan acceso a mi nube?</span><span class="plus text-gold text-2xl">+</span></summary>
-        <p class="mt-3 text-sm text-ivory/70 leading-relaxed" data-en="We prefer authorized exports and guided reviews. If direct access is needed, it is temporary, read-only and at the smallest scope possible. We never ask for passwords.">Preferimos exportaciones autorizadas y revisiones guiadas. Si hace falta acceso directo, es temporal, de solo lectura y al menor alcance posible. Nunca pedimos contraseñas.</p>
+<section id="preguntas">
+  <div class="max-w-7xl mx-auto px-6 py-28 grid lg:grid-cols-3 gap-12">
+    <div>
+      <p class="chip inline-block text-gold border hairline mb-5 reveal" data-en="FAQ">Preguntas frecuentes</p>
+      <h2 class="reveal font-serif text-5xl font-semibold leading-tight" data-en="Clear answers before we start.">Respuestas claras antes de empezar.</h2>
+    </div>
+    <div class="lg:col-span-2 divide-y divide-gold/15 border-y hairline reveal">
+      <details class="py-6 group">
+        <summary class="flex justify-between items-center gap-6 font-medium text-lg"><span data-en="Do you need access to my cloud?">¿Necesitan acceso a mi nube?</span><span class="plus text-gold text-3xl font-light">+</span></summary>
+        <p class="mt-3 text-ivory/70 leading-relaxed" data-en="We prefer authorized exports and guided reviews. If direct access is needed, it is temporary, read-only and at the smallest scope possible. We never ask for passwords.">Preferimos exportaciones autorizadas y revisiones guiadas. Si hace falta acceso directo, es temporal, de solo lectura y al menor alcance posible. Nunca pedimos contraseñas.</p>
       </details>
-      <details class="py-5">
-        <summary class="flex justify-between items-center gap-6 font-medium"><span data-en="Do you make changes in production?">¿Hacen cambios en producción?</span><span class="plus text-gold text-2xl">+</span></summary>
-        <p class="mt-3 text-sm text-ivory/70 leading-relaxed" data-en="Not in the diagnostics. We deliver the plan and your team decides what to apply. Implementation work is quoted separately.">No en los diagnósticos. Entregamos el plan y tu equipo decide qué aplicar. El trabajo de implementación se cotiza por separado.</p>
+      <details class="py-6">
+        <summary class="flex justify-between items-center gap-6 font-medium text-lg"><span data-en="Do you make changes in production?">¿Hacen cambios en producción?</span><span class="plus text-gold text-3xl font-light">+</span></summary>
+        <p class="mt-3 text-ivory/70 leading-relaxed" data-en="Not in the diagnostics. We deliver the plan and your team decides what to apply. Implementation work is quoted separately.">No en los diagnósticos. Entregamos el plan y tu equipo decide qué aplicar. El trabajo de implementación se cotiza por separado.</p>
       </details>
-      <details class="py-5">
-        <summary class="flex justify-between items-center gap-6 font-medium"><span data-en="Do you guarantee savings?">¿Garantizan ahorros?</span><span class="plus text-gold text-2xl">+</span></summary>
-        <p class="mt-3 text-sm text-ivory/70 leading-relaxed" data-en="We give an estimated saving for each finding and explain what it depends on. Savings are estimates, not guarantees.">Damos un ahorro estimado por cada hallazgo y explicamos de qué depende. Los ahorros son estimaciones, no garantías.</p>
+      <details class="py-6">
+        <summary class="flex justify-between items-center gap-6 font-medium text-lg"><span data-en="Do you guarantee savings?">¿Garantizan ahorros?</span><span class="plus text-gold text-3xl font-light">+</span></summary>
+        <p class="mt-3 text-ivory/70 leading-relaxed" data-en="We give an estimated saving for each finding and explain what it depends on. Savings are estimates, not guarantees.">Damos un ahorro estimado por cada hallazgo y explicamos de qué depende. Los ahorros son estimaciones, no garantías.</p>
       </details>
-      <details class="py-5">
-        <summary class="flex justify-between items-center gap-6 font-medium"><span data-en="Do you work with AWS or Google Cloud?">¿Trabajan con AWS o Google Cloud?</span><span class="plus text-gold text-2xl">+</span></summary>
-        <p class="mt-3 text-sm text-ivory/70 leading-relaxed" data-en="We start with Azure. For AWS, Google Cloud or hybrid environments, write to us and we'll review your case.">Empezamos por Azure. Para AWS, Google Cloud o ambientes híbridos, escríbenos y revisamos tu caso.</p>
+      <details class="py-6">
+        <summary class="flex justify-between items-center gap-6 font-medium text-lg"><span data-en="Do you work with AWS or Google Cloud?">¿Trabajan con AWS o Google Cloud?</span><span class="plus text-gold text-3xl font-light">+</span></summary>
+        <p class="mt-3 text-ivory/70 leading-relaxed" data-en="We start with Azure. For AWS, Google Cloud or hybrid environments, write to us and we'll review your case.">Empezamos por Azure. Para AWS, Google Cloud o ambientes híbridos, escríbenos y revisamos tu caso.</p>
       </details>
-      <details class="py-5">
-        <summary class="flex justify-between items-center gap-6 font-medium"><span data-en="What support hours do you offer?">¿Qué horario de atención tienen?</span><span class="plus text-gold text-2xl">+</span></summary>
-        <p class="mt-3 text-sm text-ivory/70 leading-relaxed" data-en="We reply on the next business day and schedule calls in agreed time windows. We don't offer 24/7 support or incident response.">Respondemos el siguiente día hábil y agendamos llamadas en horarios acordados. No ofrecemos soporte 24/7 ni respuesta a incidentes.</p>
+      <details class="py-6">
+        <summary class="flex justify-between items-center gap-6 font-medium text-lg"><span data-en="What support hours do you offer?">¿Qué horario de atención tienen?</span><span class="plus text-gold text-3xl font-light">+</span></summary>
+        <p class="mt-3 text-ivory/70 leading-relaxed" data-en="We reply on the next business day and schedule calls in agreed time windows. We don't offer 24/7 support or incident response.">Respondemos el siguiente día hábil y agendamos llamadas en horarios acordados. No ofrecemos soporte 24/7 ni respuesta a incidentes.</p>
       </details>
-      <details class="py-5">
-        <summary class="flex justify-between items-center gap-6 font-medium"><span data-en="How much does it cost?">¿Cuánto cuesta?</span><span class="plus text-gold text-2xl">+</span></summary>
-        <p class="mt-3 text-sm text-ivory/70 leading-relaxed" data-en="Each project has a fixed price, quoted in writing after the scoping call, based on the size of your environment.">Cada proyecto tiene un precio fijo, cotizado por escrito después de la llamada de alcance, según el tamaño de tu ambiente.</p>
+      <details class="py-6">
+        <summary class="flex justify-between items-center gap-6 font-medium text-lg"><span data-en="How much does it cost?">¿Cuánto cuesta?</span><span class="plus text-gold text-3xl font-light">+</span></summary>
+        <p class="mt-3 text-ivory/70 leading-relaxed" data-en="Each project has a fixed price, quoted in writing after the scoping call, based on the size of your environment.">Cada proyecto tiene un precio fijo, cotizado por escrito después de la llamada de alcance, según el tamaño de tu ambiente.</p>
       </details>
     </div>
   </div>
 </section>
 
 <!-- Contact -->
-<section id="contacto" class="border-t hairline grain">
-  <div class="max-w-4xl mx-auto px-6 py-24 text-center">
-    <h2 class="font-serif text-4xl md:text-6xl font-semibold" data-en="Start with a diagnostic.">Empieza con un diagnóstico.</h2>
-    <p class="mt-5 text-ivory/70 text-lg" data-en="Tell us about your environment. We reply on the next business day.">Cuéntanos de tu ambiente. Respondemos el siguiente día hábil.</p>
-    <div class="mt-10 flex flex-wrap justify-center gap-4">
-      <a data-link="email" data-subject="Diagnóstico Bison Solutions" href="#" class="bg-gold text-green-deep font-semibold px-7 py-3.5 rounded-md hover:bg-gold-soft transition" data-en="Request a diagnostic">Solicita un diagnóstico</a>
-      <a data-link="group" href="#" class="border hairline px-7 py-3.5 rounded-md hover:border-gold/60" data-en="About Bison Group">Conoce Bison Group</a>
+<section id="contacto" class="hero border-t hairline">
+  <div class="hero-media photo" data-img="lone"></div>
+  <div class="absolute inset-0 bg-green-deep/80" style="z-index:-1"></div>
+  <div class="max-w-4xl mx-auto px-6 py-32 text-center">
+    <svg class="mark mx-auto w-16 h-16 reveal" viewBox="0 0 40 40" aria-hidden="true"><path class="ring" d="M20 2 L36 11 V29 L20 38 L4 29 V11 Z"/><path class="ring-in" d="M20 6 L32.5 13 V27 L20 34 L7.5 27 V13 Z"/><text x="20" y="26.5" text-anchor="middle" font-size="16">B</text></svg>
+    <h2 class="reveal mt-8 font-serif text-5xl md:text-7xl font-semibold leading-tight" data-en="Start with a diagnostic.">Empieza con un diagnóstico.</h2>
+    <p class="reveal mt-6 text-ivory/75 text-lg" data-en="Tell us about your environment. We reply on the next business day.">Cuéntanos de tu ambiente. Respondemos el siguiente día hábil.</p>
+    <div class="reveal mt-10 flex flex-wrap justify-center gap-4">
+      <a data-link="email" data-subject="Diagnóstico Bison Solutions" href="#" class="btn-gold px-8 py-4" data-en="Request a diagnostic">Solicita un diagnóstico</a>
+      <a data-link="group" href="#" class="btn-line px-8 py-4" data-en="About Bison Group">Conoce Bison Group</a>
     </div>
   </div>
 </section>
 
 </main>
 
-<footer class="border-t hairline">
-  <div class="max-w-6xl mx-auto px-6 py-10 flex flex-col md:flex-row gap-4 items-center justify-between text-sm text-steel">
-    <p>© 2026 Bison Solutions · <a data-link="group" href="#" class="hover:text-gold">Bison Group</a>. <span data-en="All rights reserved.">Todos los derechos reservados.</span></p>
-    <p class="tracking-[0.2em] text-xs">STRENGTH AT THE CORE</p>
+<footer class="border-t hairline bg-green-deep">
+  <div class="max-w-7xl mx-auto px-6 py-12 grid md:grid-cols-3 gap-8 items-center text-sm text-steel">
+    <div class="flex items-center gap-3">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path class="ring" d="M20 2 L36 11 V29 L20 38 L4 29 V11 Z"/><path class="ring-in" d="M20 6 L32.5 13 V27 L20 34 L7.5 27 V13 Z"/><text x="20" y="26.5" text-anchor="middle" font-size="16">B</text></svg>
+      <span class="leading-tight"><span class="block font-display tracking-[0.28em] text-ivory/80">BISON SOLUTIONS</span><a data-link="group" href="#" class="text-xs hover:text-gold" data-en="A Bison Group company">Una empresa de Bison Group</a></span>
+    </div>
+    <p class="md:text-center font-display tracking-[0.3em] text-xs text-gold">STRENGTH AT THE CORE</p>
+    <p class="md:text-right">© 2026 Bison Solutions. <span data-en="All rights reserved.">Todos los derechos reservados.</span> <span data-en="Photos: Unsplash.">Fotos: Unsplash.</span></p>
   </div>
 </footer>
 

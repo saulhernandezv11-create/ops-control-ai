@@ -7,7 +7,9 @@ This repo feeds two Vercel projects. `scripts/select-site.sh` picks the folder b
 | opscontrolai-landing | Bison Group (group landing) | `landing/public` |
 | ops-control-ai | Bison Solutions (services main page) | `site/public` |
 
-`shared/` (brand tokens, styles, shared script, favicon) is copied into both.
+`shared/` (brand tokens, styles, shared script, favicon, technology icons) is copied into both.
+Photos come from Unsplash (free Unsplash License) and are downloaded at build time by `scripts/fetch-images.sh`; a photo that fails falls back to the brand gradient.
+The hexagon "B" mark is provisional until the official logo file is added.
 Links between the sites and the contact address live in `shared/site.js` (`BISON_LINKS`).
 
 ## Bison Group
