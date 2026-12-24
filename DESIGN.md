@@ -19,4 +19,5 @@ Slogan: "Strength at the Core." Corporate elegance with modern engineering. The 
 - Buttons: solid gold for the primary action, outlined for the secondary.
 - Language: Spanish by default, EN toggle in the header (`data-en` attributes).
 
-The logo is a placeholder "B" monogram until a logo concept is chosen.
+## Logo
+Mark: gold bison silhouette (Heritage Gold #C9AD7C) inside a double hexagon, file `shared/logo-mark.svg`. Wordmark: BISON in Cinzel with GROUP or SOLUTIONS below in gold, wide letter spacing. Created 24 Dec 2026 from the brand references; no earlier official logo file existed.
