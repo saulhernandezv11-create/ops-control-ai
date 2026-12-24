@@ -14,3 +14,4 @@ rm -rf dist
 mkdir -p dist
 cp -R shared/. dist/
 cp -R "$SRC"/. dist/
+bash scripts/fetch-images.sh dist
